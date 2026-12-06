@@ -24,7 +24,7 @@ and don't assume a fix made here also needs porting there — check with the use
 case-by-case call. `thogotodeli` doesn't run this theme at all.
 
 The other WordPress install on this same server, `demo_ozupay`, also doesn't run this theme —
-it uses `ozupay/demo/ozupay-demo-theme/` (a different repo, documented in `ozupay/DEPLOYMENT.md`).
+it uses the demo theme at `ozulabs/demo/` (its own repo, `demo_ozupay.git`; deploy steps in `ozupay/DEPLOYMENT.md`).
 If a change here is purely visual/OzuPay-branding, it does **not** need mirroring to the demo
 theme by default — confirm with the user before touching that separate repo.
 
