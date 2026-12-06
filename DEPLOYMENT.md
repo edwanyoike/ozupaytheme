@@ -13,7 +13,7 @@ the server table and deploy ritual there are binding background for everything b
 | | |
 |---|---|
 | Site | `ozupay.com` only |
-| Server | `root@152.53.52.32`, port `9304` |
+| Server | `root@152.53.236.151`, port `9304` |
 | Path on server | `/var/www/ozupay/wp-content/themes/ozupay-theme/` |
 
 **Never deploy this theme to `thogotodeli` or `ozulabs.com`.** `ozulabs.com` runs its own
@@ -68,16 +68,16 @@ mirror the source tree onto the server path 1:1. Run every command below from th
 ```bash
 # Example: deploy whatever actually changed (adjust the file list to match your diff)
 scp -P 9304 style.css \
-  root@152.53.52.32:/var/www/ozupay/wp-content/themes/ozupay-theme/
+  root@152.53.236.151:/var/www/ozupay/wp-content/themes/ozupay-theme/
 
 scp -P 9304 templates/front-page.html \
-  root@152.53.52.32:/var/www/ozupay/wp-content/themes/ozupay-theme/templates/
+  root@152.53.236.151:/var/www/ozupay/wp-content/themes/ozupay-theme/templates/
 
 scp -P 9304 parts/header.html parts/footer.html \
-  root@152.53.52.32:/var/www/ozupay/wp-content/themes/ozupay-theme/parts/
+  root@152.53.236.151:/var/www/ozupay/wp-content/themes/ozupay-theme/parts/
 
 scp -P 9304 functions.php \
-  root@152.53.52.32:/var/www/ozupay/wp-content/themes/ozupay-theme/
+  root@152.53.236.151:/var/www/ozupay/wp-content/themes/ozupay-theme/
 ```
 
 For a change that touches many files, mirror the relevant subtree directly instead of listing
@@ -85,7 +85,7 @@ every file:
 
 ```bash
 scp -P 9304 -r templates/ parts/ woocommerce/ \
-  root@152.53.52.32:/var/www/ozupay/wp-content/themes/ozupay-theme/
+  root@152.53.236.151:/var/www/ozupay/wp-content/themes/ozupay-theme/
 ```
 
 ### File ownership — always, right after the copy
@@ -94,7 +94,7 @@ scp -P 9304 -r templates/ parts/ woocommerce/ \
 WordPress's own theme-editor writes and any runtime file access until fixed:
 
 ```bash
-ssh -p 9304 root@152.53.52.32 '
+ssh -p 9304 root@152.53.236.151 '
   chown -R www-data:www-data /var/www/ozupay/wp-content/themes/ozupay-theme
 '
 ```
@@ -102,7 +102,7 @@ ssh -p 9304 root@152.53.52.32 '
 **Verify before moving on** — don't just assume the `chown` ran clean:
 
 ```bash
-ssh -p 9304 root@152.53.52.32 '
+ssh -p 9304 root@152.53.236.151 '
   find /var/www/ozupay/wp-content/themes/ozupay-theme ! -user www-data -print
 '
 ```
@@ -114,7 +114,7 @@ files remain.
 ### Cache flush — always, every deploy
 
 ```bash
-ssh -p 9304 root@152.53.52.32 '
+ssh -p 9304 root@152.53.236.151 '
   wp --path=/var/www/ozupay --allow-root cache flush
   rm -rf /var/cache/nginx/fastcgi_cache/*
   nginx -s reload
