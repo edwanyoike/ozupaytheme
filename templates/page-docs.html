@@ -121,7 +121,7 @@
                 <ul>
                     <li><strong>Consumer Key</strong>: found in the Daraja portal, under your app</li>
                     <li><strong>Consumer Secret</strong>: found in the Daraja portal, under your app</li>
-                    <li><strong>Business Shortcode</strong>: your Paybill or Till/Buy Goods number</li>
+                    <li><strong>Business Shortcode</strong>: your Paybill number, or for Buy Goods the Store Number your Daraja app went live with (not the till customers pay into)</li>
                     <li><strong>Passkey</strong>: found in the Daraja portal, under your app</li>
                 </ul>
 
@@ -216,10 +216,11 @@
                         <tr><td>Environment</td><td><strong>Sandbox</strong> for testing, <strong>Production</strong> when live. Sandbox still sends a real STK Push to the test phone and may briefly deduct funds before an automatic reversal. Use a phone or line you control</td></tr>
                         <tr><td>Consumer Key</td><td>Found in the Daraja portal, under your app</td></tr>
                         <tr><td>Consumer Secret</td><td>Found in the Daraja portal, under your app</td></tr>
-                        <tr><td>Business Shortcode</td><td>Your Paybill or Till number: no spaces or dashes</td></tr>
+                        <tr><td>Business Shortcode</td><td>Paybill: your Paybill number. Buy Goods: the Store Number your Daraja app went live with (Safaricom also calls it the Head Office or HO number), not the till. Your production passkey belongs to this number. No spaces or dashes</td></tr>
                         <tr><td>Shortcode Type</td><td><strong>Paybill</strong> for Paybill numbers, <strong>Till / Buy Goods</strong> for Till numbers. Controls <code>TransactionType</code> in STK Push. Mismatch causes error <em>Invalid TransactionType</em></td></tr>
                         <tr><td>STK Passkey</td><td>Found in the Daraja portal, under your app. Sandbox passkey: <code>bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919</code></td></tr>
-                        <tr><td>Customer-Facing Number</td><td>Optional. Shown to customers on the payment screen. Leave blank to use the Business Shortcode</td></tr>
+                        <tr><td>Till Number (Buy Goods only)</td><td>The till customers pay into, sent to Safaricom as <code>PartyB</code>. A different number from the Store Number above. Leave blank for a Paybill</td></tr>
+                        <tr><td>Customer-Facing Number</td><td>Optional. Shown to customers in payment instructions. Leave blank to use the Till Number (Buy Goods) or the Business Shortcode (Paybill)</td></tr>
                     </tbody>
                 </table>
                 <div class="ozp-docs-note">Consumer Key, Consumer Secret, and STK Passkey come from Safaricom's Daraja portal, not from OzuPay — exactly where they sit inside that portal is Safaricom's to change without notice, so treat "found in the Daraja portal" as the reliable answer rather than a specific tab name.</div>
