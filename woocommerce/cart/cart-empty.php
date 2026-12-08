@@ -9,6 +9,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Keep third-party empty-cart hooks, but suppress WooCommerce's stock notice;
+// this template provides a clearer empty state immediately below.
+remove_action( 'woocommerce_cart_is_empty', 'wc_empty_cart_message', 10 );
 do_action( 'woocommerce_cart_is_empty' );
 ?>
 <div class="ozp-cart-empty">
@@ -19,7 +22,7 @@ do_action( 'woocommerce_cart_is_empty' );
 			<path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
 		</svg>
 	</div>
-	<h2 class="ozp-cart-empty__heading"><?php esc_html_e( 'Your cart is empty', 'ozupay' ); ?></h2>
+	<h1 class="ozp-cart-empty__heading"><?php esc_html_e( 'Your cart is empty', 'ozupay' ); ?></h1>
 	<p class="ozp-cart-empty__sub"><?php esc_html_e( 'Head back to the shop to find what you\'re looking for.', 'ozupay' ); ?></p>
 	<?php if ( wc_get_page_id( 'shop' ) > 0 ) : ?>
 	<a class="ozp-cart-empty__btn" href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); ?>">

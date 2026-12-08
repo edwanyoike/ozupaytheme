@@ -142,8 +142,7 @@ function ozp_verify_turnstile( string $token ): bool {
 // Enqueue Turnstile script on pages that have a protected form.
 add_action( 'wp_enqueue_scripts', function () {
     $needs_turnstile = ( is_page( [ 'support', 'contact' ] ) && is_user_logged_in() )
-        || is_page( [ 'feature-request', 'feature-requests', 'contact' ] )
-        || ( function_exists( 'is_account_page' ) && is_account_page() );
+        || is_page( [ 'feature-request', 'feature-requests', 'contact' ] );
 
     if ( $needs_turnstile && defined( 'OZP_TURNSTILE_SITE_KEY' ) ) {
         wp_enqueue_script( 'cf-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', [], null, false );
@@ -152,26 +151,6 @@ add_action( 'wp_enqueue_scripts', function () {
         }, 10, 2 );
     }
 }, 20 );
-
-// Add Turnstile widget inside the WooCommerce My Account login form.
-add_action( 'woocommerce_login_form', function () {
-    if ( ! defined( 'OZP_TURNSTILE_SITE_KEY' ) ) {
-        return;
-    }
-    echo '<div class="cf-turnstile" data-sitekey="' . esc_attr( OZP_TURNSTILE_SITE_KEY ) . '" data-appearance="interaction-only" data-execution="execute" style="margin:12px 0"></div>' . "\n";
-} );
-
-// Verify Turnstile token when WooCommerce login form is submitted.
-add_filter( 'authenticate', function ( $user, string $username, string $password ) {
-    if ( empty( $_POST['woocommerce-login-nonce'] ) ) {
-        return $user;
-    }
-    $token = sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ?? '' ) );
-    if ( ! ozp_verify_turnstile( $token ) ) {
-        return new \WP_Error( 'turnstile_failed', __( 'Security check failed. Please try again.', 'ozupay-theme' ) );
-    }
-    return $user;
-}, 30, 3 );
 
 // Register nav menus.
 add_action( 'after_setup_theme', function () {
@@ -1093,6 +1072,12 @@ add_action( 'send_headers', function (): void {
     if ( is_admin() ) {
         return;
     }
+    if ( is_ssl() ) {
+        header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload' );
+    }
+    header( 'X-Content-Type-Options: nosniff' );
+    header( 'X-Frame-Options: SAMEORIGIN' );
+    header( 'Referrer-Policy: strict-origin-when-cross-origin' );
     header( 'Link: <' . home_url( '/docs/' ) . '>; rel="service-doc"', false );
 } );
 
@@ -2131,6 +2116,14 @@ add_action( 'wp_footer', function () {
         // Hamburger
         var btn = document.getElementById('ozp-hamburger');
         var nav = document.getElementById('ozp-nav');
+        function closeNav(restoreFocus) {
+            if (!btn || !nav) return;
+            nav.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Open menu');
+            if (restoreFocus) btn.focus();
+        }
         if (btn && nav) {
             btn.addEventListener('click', function(){
                 var open = nav.classList.toggle('open');
@@ -2143,6 +2136,12 @@ add_action( 'wp_footer', function () {
         // My Account dropdown
         var accountBtn  = document.getElementById('ozp-account-btn');
         var accountWrap = document.getElementById('ozp-account-dropdown');
+        function closeAccount(restoreFocus) {
+            if (!accountBtn || !accountWrap) return;
+            accountWrap.classList.remove('open');
+            accountBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) accountBtn.focus();
+        }
         if (accountBtn && accountWrap) {
             accountBtn.addEventListener('click', function(e){
                 e.stopPropagation();
@@ -2154,14 +2153,10 @@ add_action( 'wp_footer', function () {
         // Close both on outside click
         document.addEventListener('click', function(e){
             if (btn && nav && !btn.contains(e.target) && !nav.contains(e.target)) {
-                nav.classList.remove('open');
-                btn.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-                btn.setAttribute('aria-label', 'Open menu');
+                closeNav(false);
             }
             if (accountWrap && !accountWrap.contains(e.target)) {
-                accountWrap.classList.remove('open');
-                if (accountBtn) accountBtn.setAttribute('aria-expanded', 'false');
+                closeAccount(false);
             }
         });
 
@@ -2170,12 +2165,14 @@ add_action( 'wp_footer', function () {
         var modalTitle   = document.getElementById('ozp-modal-title');
         var modalBody    = document.getElementById('ozp-modal-body');
         var modalClose   = document.getElementById('ozp-modal-close');
+        var modalTrigger = null;
 
         function openFeatureModal(featureId) {
             var src = document.getElementById('fd-' + featureId);
             if (!src || !modalOverlay) return;
             modalTitle.textContent = src.getAttribute('data-title');
             modalBody.innerHTML    = src.innerHTML;
+            modalTrigger = document.activeElement;
             modalOverlay.removeAttribute('hidden');
             document.body.style.overflow = 'hidden';
             if (modalClose) modalClose.focus();
@@ -2185,6 +2182,8 @@ add_action( 'wp_footer', function () {
             if (!modalOverlay) return;
             modalOverlay.setAttribute('hidden', '');
             document.body.style.overflow = '';
+            if (modalTrigger && typeof modalTrigger.focus === 'function') modalTrigger.focus();
+            modalTrigger = null;
         }
 
         document.querySelectorAll('.ozp-card-more').forEach(function(btn) {
@@ -2202,6 +2201,28 @@ add_action( 'wp_footer', function () {
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && modalOverlay && !modalOverlay.hasAttribute('hidden')) {
                 closeFeatureModal();
+                return;
+            }
+            if (e.key === 'Escape' && accountWrap && accountWrap.classList.contains('open')) {
+                closeAccount(true);
+                return;
+            }
+            if (e.key === 'Escape' && nav && nav.classList.contains('open')) {
+                closeNav(true);
+                return;
+            }
+            if (e.key === 'Tab' && modalOverlay && !modalOverlay.hasAttribute('hidden')) {
+                var focusable = modalOverlay.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+                if (!focusable.length) return;
+                var first = focusable[0];
+                var last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
             }
         });
 
@@ -2457,99 +2478,6 @@ add_action( 'wp_footer', function () {
         ozpHandleForm('ozp-fr-form',            '/feature-request');
     })();
 
-    // Wait for Turnstile token before the WooCommerce login form submits.
-    // Native POST (not AJAX like ozpHandleForm above), so it needs its own handler.
-    // The widget uses data-execution="execute": Turnstile implicitly renders it on script
-    // load but does NOT run the challenge until turnstile.execute() is called below - calling
-    // turnstile.render() again on an already-rendered container (the previous approach) throws.
-    (function() {
-        var form = document.querySelector('form.woocommerce-form-login');
-        var widget = form && form.querySelector('.cf-turnstile');
-        if (!widget) return;
-        var submitBtn = form.querySelector('button[type="submit"], button[name="login"]');
-        var executing = false;
-        // Once true, the next submit skips Turnstile entirely and goes straight to the server -
-        // set after a hung challenge times out, so a persistently broken Turnstile degrades to a
-        // clear server-side "Security check failed" instead of the button staying disabled again.
-        var bypassTurnstile = false;
-        // Whether execute() has already run once for this widget instance - see the reset()
-        // call below for why this matters.
-        var hasExecuted = false;
-
-        function waitForTurnstile(cb, triesLeft) {
-            if (window.turnstile) return cb();
-            if (triesLeft <= 0) return; // Script never loaded; the submit-level timeout below recovers the button.
-            setTimeout(function() { waitForTurnstile(cb, triesLeft - 1); }, 100);
-        }
-
-        form.addEventListener('submit', function(e) {
-            var tokenInput = form.querySelector('[name="cf-turnstile-response"]');
-            if (tokenInput && tokenInput.value) return; // token already ready, let it submit normally
-            if (bypassTurnstile) return; // Turnstile hung on a prior attempt; let the server reject cleanly instead of hanging again.
-
-            // Always block the native submit while no token is ready yet - a repeat click
-            // while the first execute() call is still pending must not fall through to a
-            // premature empty-token submit (that previously caused "Security check failed"
-            // on the 2nd/3rd click of a still-in-progress first attempt).
-            e.preventDefault();
-            if (executing) return;
-            executing = true;
-            if (submitBtn) submitBtn.disabled = true;
-
-            var settled = false;
-            function finish(shouldSubmit) {
-                if (settled) return;
-                settled = true;
-                executing = false;
-                // requestSubmit() (not submit()) - submit() does NOT include the
-                // clicked button's name/value in the POST, and WooCommerce's
-                // process_login() requires $_POST['login'] to be set or it silently
-                // no-ops (no wp_signon() call, no error, page just reloads as-is).
-                // Re-enable the button first: disabled submitters are not successful
-                // form controls, so leaving it disabled also drops name="login".
-                if (submitBtn) submitBtn.disabled = false;
-                if (shouldSubmit) form.requestSubmit(submitBtn);
-            }
-
-            // Belt-and-braces recovery: observed in production that turnstile.execute() can hang
-            // indefinitely - challenge sub-requests fire but neither callback nor error-callback
-            // ever runs (e.g. blocked/aborted challenge-platform requests) - not just the
-            // already-handled "script never loaded" case. Without an absolute timeout here the
-            // button stays disabled forever with no way for the visitor to retry.
-            var giveUpTimer = setTimeout(function() {
-                bypassTurnstile = true;
-                finish(true);
-            }, 15000);
-
-            waitForTurnstile(function() {
-                if (typeof window.turnstile === 'undefined') return; // still not loaded; giveUpTimer above handles it
-                // Only reset on a retry (a second+ execute() for this widget instance) - resetting
-                // a widget that was only ever implicitly rendered at page load and has never
-                // actually run a challenge yet is an unusual call, and matched what production
-                // showed: Cloudflare's own Turnstile analytics recorded a 90% unsolved rate with
-                // 0% interactive solves for real (non-headless) visitors - i.e. execute() was
-                // hanging on essentially every first attempt, not just occasionally. A retry still
-                // needs the reset, since re-running execute() on an already-completed widget
-                // without resetting first reuses/ignores rather than issuing a fresh challenge.
-                if (hasExecuted) {
-                    turnstile.reset(widget);
-                }
-                hasExecuted = true;
-                turnstile.execute(widget, {
-                    callback: function() {
-                        clearTimeout(giveUpTimer);
-                        // This re-fires the 'submit' event, but tokenInput.value is already
-                        // set at this point so the listener above lets it through untouched.
-                        finish(true);
-                    },
-                    'error-callback': function() {
-                        clearTimeout(giveUpTimer);
-                        finish(false);
-                    }
-                });
-            }, 100); // up to ~10s for the async script to load
-        });
-    })();
     </script>
     <?php
 } );
