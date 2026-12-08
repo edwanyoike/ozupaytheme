@@ -938,12 +938,12 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.payment.confirmed: payment received</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1089,
-  "number": "1089",
-  "status": "processing",
-  "total": "3500.00",
+  "order_id": 1089,
+  "order_number": "1089",
+  "order_status": "processing",
+  "order_total": 3500.00,
   "currency": "KES",
-  "billing": {"first_name": "Jane", "last_name": "Wanjiku", "phone": "0712345678"},
+  "customer": {"name": "Jane Wanjiku", "email": "jane@example.com", "phone": "0712345678"},
   "ozupay": {
     "gateway": "ozupay_mpesa",
     "payment_path": "stk",
@@ -962,8 +962,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.payment.failed: STK Push failed or rejected</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1090,
-  "status": "failed",
+  "order_id": 1090,
+  "order_status": "failed",
   "ozupay": {
     "gateway": "ozupay_mpesa",
     "payment_path": "stk",
@@ -979,9 +979,9 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.payment.underpaid: amount received less than order total</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1091,
-  "status": "on-hold",
-  "total": "3500.00",
+  "order_id": 1091,
+  "order_status": "on-hold",
+  "order_total": 3500.00,
   "ozupay": {
     "payment_path": "c2b",
     "mpesa": {
@@ -1000,9 +1000,9 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.deposit.confirmed: deposit paid at checkout</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1080,
-  "status": "awaiting-cod",
-  "total": "4500.00",
+  "order_id": 1080,
+  "order_status": "awaiting-cod",
+  "order_total": 4500.00,
   "ozupay": {
     "gateway": "ozupay_cod_deposit",
     "payment_path": "stk",
@@ -1024,8 +1024,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.deposit.expired: deposit window elapsed, order auto-cancelled</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1081,
-  "status": "cancelled",
+  "order_id": 1081,
+  "order_status": "cancelled",
   "ozupay": {
     "deposit": {
       "amount": 450.00,
@@ -1044,8 +1044,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.balance.collected: balance collected on delivery</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1080,
-  "status": "completed",
+  "order_id": 1080,
+  "order_status": "completed",
   "ozupay": {
     "deposit": {"amount": 450.00, "paid": true, "receipt": "QHX0987XYZ"},
     "cod_balance": {
@@ -1060,8 +1060,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.balance.rejected: customer refused delivery</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1082,
-  "status": "on-hold",
+  "order_id": 1082,
+  "order_status": "on-hold",
   "ozupay": {
     "cod_balance": {
       "amount": 4050.00,
@@ -1079,7 +1079,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.manual.submitted</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1085, "status": "on-hold",
+  "order_id": 1085, "order_status": "on-hold",
   "ozupay": {
     "payment_path": "manual",
     "manual_payment": {
@@ -1091,7 +1091,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.manual.verified: code automatically verified against Daraja</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1085, "status": "processing",
+  "order_id": 1085, "order_status": "processing",
   "ozupay": {
     "manual_payment": {
       "code_submitted": "QHX7712BBA",
@@ -1109,7 +1109,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.c2b.confirmed: C2B payment matched to an order</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1087, "status": "processing",
+  "order_id": 1087, "order_status": "processing",
   "ozupay": {
     "payment_path": "c2b",
     "mpesa": {"receipt": "QHX5566CCX", "phone": "254712345678", "amount_paid": 2000.00}
@@ -1117,11 +1117,18 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 }</code></pre>
 
                     <h4>ozupay.c2b.unmatched: received but not linked to any order</h4>
+                    <p>No order is involved, so <code>ozupay.c2b.received</code> and <code>ozupay.c2b.unmatched</code> carry the payment itself under <code>c2b</code> instead of order fields.</p>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 0,
-  "ozupay": {
-    "mpesa": {"receipt": "QHX5567DDY", "phone": "254722334455", "amount_paid": 999.00},
-    "unmatched": {"reason": "no_matching_order", "received_at": "2026-06-12T13:00:00+03:00"}
+  "topic": "ozupay.c2b.unmatched",
+  "c2b": {
+    "receipt": "QHX5567DDY",
+    "amount": 999.00,
+    "phone": "254722334455",
+    "account_ref": "INV-77",
+    "shortcode": "600123",
+    "transaction_type": "Pay Bill",
+    "transaction_time": "20260612130000",
+    "first_name": "John"
   }
 }</code></pre>
                 </div>
@@ -1133,7 +1140,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.refund.confirmed: refund delivered to customer M-Pesa</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1089, "status": "refunded",
+  "order_id": 1089, "order_status": "refunded",
   "ozupay": {
     "refund": {
       "amount": 3500.00,
@@ -1147,7 +1154,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                     <h4>ozupay.refund.failed</h4>
                     <pre class="ozp-docs-pre"><code>{
-  "id": 1089,
+  "order_id": 1089,
   "ozupay": {
     "refund": {
       "amount": 3500.00,
@@ -1185,7 +1192,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
                         <li>Copy the Zapier webhook URL.</li>
                         <li>In OzuPay → Webhooks, create a webhook with the Zapier URL as Delivery URL and set your topic.</li>
                         <li>Click <strong>Test Trigger</strong> in Zapier. Place a test order or trigger an event in your store.</li>
-                        <li>Zapier captures the payload: map the fields (e.g. <code>ozupay.mpesa.receipt</code>, <code>total</code>) to your Zap actions.</li>
+                        <li>Zapier captures the payload: map the fields (e.g. <code>ozupay.mpesa.receipt</code>, <code>order_total</code>) to your Zap actions.</li>
                     </ol>
 
                     <h3>Make (Integromat) integration</h3>
