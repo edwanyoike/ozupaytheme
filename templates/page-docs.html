@@ -208,7 +208,7 @@
             <!-- 4 -->
             <section id="credentials" class="ozp-docs-section">
                 <h2>4. Daraja Credentials Setup</h2>
-                <p>Go to <strong>OzuPay → Settings → Credentials</strong>. OzuPay → Settings is organized into tabs: <strong>Checkout Settings</strong> (Section 5), <strong>Credentials</strong> (Daraja Credentials below, plus Verify Callback IP and Log Retention), <strong>Premium Features</strong> (Section 7), <strong>Testing &amp; C2B</strong> <span class="ozp-pro-badge">Pro</span> (C2B URL Registration — Section 6 — plus sandbox testing tools and a health check), <strong>Plugin Data</strong> (Usage Data and Danger Zone), and <strong>Export / Import</strong> <span class="ozp-pro-badge">Pro</span> (Section 7). The Free edition shows four tabs — Checkout Settings, Credentials, Features, Plugin Data — since Testing &amp; C2B and Export / Import both depend on Pro-only features.</p>
+                <p>Go to <strong>OzuPay → Settings → Connection</strong>. OzuPay → Settings is organized into tabs: <strong>Features</strong> <span class="ozp-pro-badge">Pro</span> (an overview of what's on, with a link to where each feature is set up), <strong>Connection</strong> (Daraja Credentials below, business numbers, callbacks and Verify Callback IP, plus C2B URL Registration in Pro, Section 6), <strong>Checkout</strong> (the M-Pesa gateway fields, Section 5, M-Pesa on Delivery in Pro, and <strong>Payment options</strong>: the payment screen and the checkout features), <strong>Amounts and fees</strong> (amount rounding, plus the transaction fee in Pro), <strong>Refunds</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Alerts and reports</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Records and privacy</strong> (transaction logging, log retention, usage data, data on uninstall) and <strong>Tools</strong> <span class="ozp-pro-badge">Pro</span> (admin tools and integrations, sandbox testing, health check, export/import). The Free edition shows four tabs: Connection (with sandbox testing and the health check), Checkout, Amounts and Records and privacy. Each feature is switched on in its own card on the tab it belongs to (Section 7).</p>
 
                 <table class="ozp-docs-table">
                     <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
@@ -244,7 +244,7 @@
                         <tr><td>STK Push Retry Attempts</td><td>How many times OzuPay automatically retries the STK Push before falling back to manual payment options</td></tr>
                     </tbody>
                 </table>
-                <div class="ozp-docs-note"><strong>Transaction Logging</strong> and <strong>Verify Callback IP</strong> are not on this gateway screen. They are global toggles on the <strong>Credentials</strong> tab of <strong>OzuPay → Settings</strong> (Section 4).</div>
+                <div class="ozp-docs-note"><strong>Transaction Logging</strong> and <strong>Verify Callback IP</strong> are not on this gateway screen. They are global settings in <strong>OzuPay → Settings</strong>: Verify Callback IP on the <strong>Connection</strong> tab, Transaction Logging on <strong>Records and privacy</strong> (Section 4).</div>
             </section>
 
             <!-- 6 -->
@@ -255,7 +255,7 @@
                     <li><strong>Validation URL</strong>: Safaricom asks OzuPay before accepting a payment</li>
                     <li><strong>Confirmation URL</strong>: Safaricom notifies OzuPay after payment is processed</li>
                 </ul>
-                <p>Go to <strong>OzuPay → Settings → Testing &amp; C2B</strong> and scroll to the <strong>C2B URL Registration</strong> section, then click <strong>Register C2B URLs</strong>. Re-register whenever you switch environments or change your domain. There is no "Regenerate Callback Token" feature. The token generated on activation is permanent.</p>
+                <p>Go to <strong>OzuPay → Settings → Connection</strong> and scroll to the <strong>C2B URL Registration</strong> section, then click <strong>Register C2B URLs</strong>. Re-register whenever you switch environments or change your domain. There is no "Regenerate Callback Token" feature. The token generated on activation is permanent.</p>
                 <div class="ozp-docs-note">Sandbox accepts registration but may not deliver callbacks actively. Use the Daraja portal's Simulate C2B tool for sandbox testing.</div>
                 <div class="ozp-docs-note">If your site's URL changes (e.g. a domain migration), OzuPay shows a "C2B callback URL prefix changed" admin notice on every admin screen until it's resolved. If you already re-registered from this tab, the notice clears on its own. If you separately confirmed with Safaricom that they have the current URL, click <strong>"Already registered — dismiss this notice"</strong> directly on the notice instead of returning to this tab.</div>
             </section>
@@ -263,7 +263,7 @@
             <!-- 7 -->
             <section id="features" class="ozp-docs-section">
                 <h2>7. Feature Configuration <span class="ozp-pro-badge">Pro</span></h2>
-                <p>All features below are available in the Pro edition. Enable each from <strong>OzuPay → Settings → Premium Features</strong>. Disabling a feature never deletes its settings. Re-enabling restores them.</p>
+                <p>All features below are available in the Pro edition. Each one is switched on in its own card on the OzuPay → Settings tab it belongs to (listed with each feature below, and linked from the <strong>Features</strong> tab). Disabling a feature never deletes its settings. Re-enabling restores them.</p>
 
                 <div id="feat-cod" class="ozp-docs-feature">
                     <h3>M-Pesa on Delivery (COD Deposit) <span class="ozp-pro-badge">Pro</span></h3>
@@ -329,7 +329,7 @@
                 <div id="feat-b2c" class="ozp-docs-feature">
                     <h3>B2C Auto-Refunds <span class="ozp-pro-badge">Pro</span></h3>
                     <p>WooCommerce refunds trigger automatic M-Pesa payments to the customer's phone via Daraja B2C.</p>
-                    <p>Enable <strong>B2C Automatic Refunds</strong> in Premium Features. The credential fields then appear inline under that feature card (there is no separate "B2C" tab).</p>
+                    <p>Switch on <strong>B2C Automatic Refunds</strong> on the <strong>Refunds</strong> tab. The credential fields then appear inline under that feature card (there is no separate "B2C" tab).</p>
                     <table class="ozp-docs-table">
                         <thead><tr><th>Setting</th><th>Where to find it</th></tr></thead>
                         <tbody>
@@ -363,7 +363,7 @@
 
                 <div id="feat-reports" class="ozp-docs-feature">
                     <h3>Scheduled Email Reports <span class="ozp-pro-badge">Pro</span></h3>
-                    <p>Enable in Premium Features. The sub-settings expand inline below the toggle (there is no separate "Reports" page).</p>
+                    <p>Switch on in its card on the <strong>Alerts and reports</strong> tab. The sub-settings expand inline below the toggle (there is no separate "Reports" page).</p>
                     <table class="ozp-docs-table">
                         <thead><tr><th>Setting</th><th>Options</th></tr></thead>
                         <tbody>
@@ -384,7 +384,7 @@
 
                 <div id="feat-export-import" class="ozp-docs-feature">
                     <h3>Export / Import Settings <span class="ozp-pro-badge">Pro</span></h3>
-                    <p>Available at <strong>OzuPay → Settings → Export / Import</strong>, gated behind the <strong>Advanced Admin Tools</strong> premium feature — enable that under Premium Features first, or the tab shows a message pointing you there instead of the export/import tools.</p>
+                    <p>Available at <strong>OzuPay → Settings → Tools</strong>, gated behind the <strong>Advanced Admin Tools</strong> premium feature. Switch that on in its card on the same tab first, or the export/import section shows a message pointing you there instead of the tools.</p>
                     <p>Export downloads a JSON file covering your OzuPay settings and both gateways' settings (M-Pesa and M-Pesa on Delivery). Daraja credentials (Consumer Key/Secret, STK Passkey, B2C Initiator Name/Security Credential) are always stripped — re-enter them manually on the destination site. The Callback Token is excluded by default too; including it is an explicit opt-in at export time, and importing a file that contains one requires a second explicit confirmation before OzuPay applies it.</p>
                     <p>Import reads back a previously exported file and shows a preview of what it found — which settings, whether credentials or a token are present — before you confirm applying it.</p>
                 </div>
@@ -395,10 +395,10 @@
                 <h2>8. Going Live</h2>
                 <p>Use <strong>OzuPay → Go-Live Checklist</strong> to track progress. Steps in detail:</p>
                 <ol>
-                    <li>In <strong>OzuPay → Settings → Credentials</strong>, under Daraja Credentials → Environment, switch to <strong>Production</strong>.</li>
+                    <li>In <strong>OzuPay → Settings → Connection</strong>, under Daraja Credentials → Environment, switch to <strong>Production</strong>.</li>
                     <li>Enter your <strong>production credentials</strong> (Consumer Key, Consumer Secret, STK Passkey) from your live Daraja app. Leave fields blank to keep existing values.</li>
-                    <li>In <strong>OzuPay → Settings → Testing &amp; C2B</strong>, C2B URL Registration section, click <strong>Register C2B URLs</strong> for production (required even if registered in sandbox).</li>
-                    <li>In <strong>OzuPay → Settings → Credentials</strong>, set <strong>Verify Callback IP</strong> to Yes (this is a global OzuPay setting, not a per-gateway one).</li>
+                    <li>In <strong>OzuPay → Settings → Connection</strong>, C2B URL Registration section, click <strong>Register C2B URLs</strong> for production (required even if registered in sandbox).</li>
+                    <li>In <strong>OzuPay → Settings → Connection</strong>, callbacks section, set <strong>Verify Callback IP</strong> to Yes (this is a global OzuPay setting, not a per-gateway one).</li>
                     <li><strong>Test with a real transaction</strong>: place an order, enter a real Safaricom number, approve the STK Push.</li>
                     <li>In <strong>OzuPay → Transaction Log</strong>, confirm it shows <code>stk_initiated</code> (Result: 0) and <code>stk_confirmed</code> (Result: 0).</li>
                     <li><strong>Confirm order status</strong>: the test order should be Processing or Completed.</li>
@@ -898,7 +898,7 @@
                     <h3>Setup</h3>
                     <p>Webhooks are a premium feature built on WooCommerce's native webhook system (extra topics/resources, not a separate delivery mechanism).</p>
                     <ol>
-                        <li>Enable <strong>Webhook Enrichment</strong> in Premium Features (OzuPay's topics appear in the dropdown regardless; this toggle only controls whether the <code>ozupay</code> payload data is attached).</li>
+                        <li>Switch on <strong>Webhook Enrichment</strong> on the <strong>Tools</strong> tab (OzuPay's topics appear in the dropdown regardless; this toggle only controls whether the <code>ozupay</code> payload data is attached).</li>
                         <li>Go to <strong>OzuPay → Webhooks</strong> → <strong>Add Webhook</strong>.</li>
                         <li>Enter: Name, Delivery URL (HTTPS, publicly reachable), Secret (your chosen signing key), Topic.</li>
                         <li>Click Save. There is no test-ping-on-save: trigger a real event to confirm delivery.</li>
@@ -1250,8 +1250,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                 <h3>C2B payments not received</h3>
                 <ul>
-                    <li>Re-register C2B URLs: OzuPay → Settings → Testing &amp; C2B, C2B URL Registration section → Register C2B URLs. Success message: "C2B URLs registered successfully with Safaricom."</li>
-                    <li>Confirm the shortcode matches the Business Shortcode on the Credentials tab of OzuPay → Settings.</li>
+                    <li>Re-register C2B URLs: OzuPay → Settings → Connection, C2B URL Registration section → Register C2B URLs. Success message: "C2B URLs registered successfully with Safaricom."</li>
+                    <li>Confirm the shortcode matches the Business Shortcode on the Connection tab of OzuPay → Settings.</li>
                     <li>In sandbox, use Daraja's Simulate C2B tool for controlled testing.</li>
                 </ul>
 
@@ -1294,7 +1294,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
                 <p>When <strong>Tools → Erase Personal Data</strong> is processed, OzuPay replaces the M-Pesa phone number in order meta with a masked placeholder (e.g. <code>254XXXXXXXXX</code>): masking, not a cryptographic hash. Receipt codes are retained for financial audit purposes. The raw transaction log payload and response for that order's rows <strong>are</strong> overwritten with <code>[erased]</code>. The <code>wp_ozupay_customer_risk</code> table is not currently covered by this erasure routine.</p>
 
                 <h3>Transaction log retention</h3>
-                <p>Configure "Log Retention (days)" on the <strong>Credentials</strong> tab of <strong>OzuPay → Settings</strong>, alongside the Daraja Credentials fields. Range: 30–3650 days. Default: 365 days. Security events are always purged after 30 days regardless of this setting.</p>
+                <p>Configure "Log Retention (days)" on the <strong>Records and privacy</strong> tab of <strong>OzuPay → Settings</strong>, next to Transaction Logging. Range: 30–3650 days. Default: 365 days. Security events are always purged after 30 days regardless of this setting.</p>
             </section>
 
         </main>
