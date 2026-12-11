@@ -44,6 +44,8 @@
                             <li><a href="#feat-alerts">Failure Alerts</a></li>
                             <li><a href="#feat-health">Callback Health Alarm</a></li>
                             <li><a href="#feat-audit">Staff Audit Trail</a></li>
+                            <li><a href="#feat-refund-limits">Refund Limits</a></li>
+                            <li><a href="#feat-risk">Risk Rules</a></li>
                             <li><a href="#feat-settlement">Settlement Report</a></li>
                             <li><a href="#feat-menu">The OzuPay menu</a></li>
                             <li><a href="#feat-reports">Scheduled Reports</a></li>
@@ -213,7 +215,7 @@
             <!-- 4 -->
             <section id="credentials" class="ozp-docs-section">
                 <h2>4. Daraja Credentials Setup</h2>
-                <p>Go to <strong>OzuPay → Settings → Daraja connection</strong>. OzuPay → Settings is organized into tabs: <strong>Features</strong> <span class="ozp-pro-badge">Pro</span> (an overview of what's on, with a link to where each feature is set up), <strong>Daraja connection</strong> (Daraja Credentials below, business numbers, callbacks and Verify Callback IP, plus C2B URL Registration in Pro, Section 6), <strong>Checkout</strong> (the M-Pesa gateway fields, Section 5, M-Pesa on Delivery in Pro, and <strong>Payment options</strong>: the payment screen and the checkout features), <strong>Amounts and fees</strong> (amount rounding, plus the transaction fee in Pro), <strong>Refunds</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Alerts and reports</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Records and privacy</strong> (transaction logging, log retention, usage data, data on uninstall) and <strong>Tools</strong> <span class="ozp-pro-badge">Pro</span> (admin tools and integrations, sandbox testing, health check, export/import). The Free edition shows four tabs: Daraja connection (with sandbox testing and the health check), Checkout, Amounts and Records and privacy. Each feature is switched on in its own card on the tab it belongs to (Section 7).</p>
+                <p>Go to <strong>OzuPay → Settings → Daraja connection</strong>. OzuPay → Settings is organized into tabs: <strong>Features</strong> <span class="ozp-pro-badge">Pro</span> (an overview of what's on, with a link to where each feature is set up), <strong>Daraja connection</strong> (Daraja Credentials below, business numbers, callbacks and Verify Callback IP, plus C2B URL Registration in Pro, Section 6), <strong>Checkout</strong> (the M-Pesa gateway fields, Section 5, M-Pesa on Delivery in Pro, and <strong>Payment options</strong>: the payment screen and the checkout features), <strong>Amounts and fees</strong> (amount rounding, plus the transaction fee in Pro), <strong>Refunds</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Risk</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Alerts and reports</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Records and privacy</strong> (transaction logging, log retention, usage data, data on uninstall) and <strong>Tools</strong> <span class="ozp-pro-badge">Pro</span> (admin tools and integrations, sandbox testing, health check, export/import). The Free edition shows four tabs: Daraja connection (with sandbox testing and the health check), Checkout, Amounts and Records and privacy. Each feature is switched on in its own card on the tab it belongs to (Section 7).</p>
 
                 <table class="ozp-docs-table">
                     <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
@@ -380,6 +382,40 @@
                     </table>
                     <p>Only results that pass OzuPay's callback checks count, so a forged request can't hide a real outage. You're told once per problem, and again when it clears: by a notice on the dashboard and OzuPay screens, and in Pro also by email (your own list of addresses, staff who manage the connection, or both) and by webhook (<a href="#wh-health">Health topics</a>). The <strong>Health Check</strong> table shows the alarm's current state.</p>
                     <div class="ozp-docs-note">The checks run on WP-Cron. If WP-Cron has stopped, an administrator opening any admin page runs a check that's two intervals late, so a dead WP-Cron still gets reported.</div>
+                </div>
+
+                <div id="feat-refund-limits" class="ozp-docs-feature">
+                    <h3>Refund Limits <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>Set in <strong>OzuPay → Settings → Refunds → Limits</strong>. Every limit is off until you fill it in.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Limit</th><th>What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td>Daily refund limit per person (KES)</td><td>What one person has refunded or asked to refund today, plus this refund. Over it, the refund waits for approval, administrators included.</td></tr>
+                            <tr><td>Daily refund limit for the shop (KES)</td><td>The same total for everyone. Over it, every refund waits for approval until midnight, and everyone who can approve refunds gets an email.</td></tr>
+                            <tr><td>Two approvers for refunds over (KES)</td><td>Two different people must approve, neither of them the person who asked. The first approval is recorded and nothing is sent until the second.</td></tr>
+                            <tr><td>Send B2C refunds only to a phone number on the order</td><td>A B2C refund to any other number is refused, not just flagged.</td></tr>
+                            <tr><td>Administrators also follow the two-approver limit</td><td>Without it, people allowed to refund without approval send large refunds alone.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>A limit you set applies even when "Require a second administrator to approve refunds" is off. Every change to a limit or the approval settings is recorded in the audit trail and emailed to everyone who can approve refunds. The Approvals page shows why a request is waiting and how many approvals it has.</p>
+                </div>
+
+                <div id="feat-risk" class="ozp-docs-feature">
+                    <h3>Risk Rules <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>Set in <strong>OzuPay → Settings → Risk</strong>. Every rule is off until you fill it in.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Rule</th><th>What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td>Hold paid orders over (KES)</td><td>A paid order above the amount goes to On hold instead of Processing.</td></tr>
+                            <tr><td>Blocked numbers</td><td>These numbers get no payment prompts and no B2C refunds. Checkout only says M-Pesa isn't available for the number. A payment that still arrives from one is recorded and the order held.</td></tr>
+                            <tr><td>Prompts per phone, within (minutes)</td><td>The most payment prompts one number can get in that time, from checkout, payment links, admin sends and POS. Fill in both.</td></tr>
+                            <tr><td>Prompts per order</td><td>The most payment prompts for one order.</td></tr>
+                            <tr><td>Orders from one phone in 24 hours, counting orders of at least (KES)</td><td>Hold an order when one number has placed more than that many orders of at least that amount in 24 hours. Fill in both; 0 counts every order.</td></tr>
+                            <tr><td>Different phone on orders over (KES)</td><td>An order above the amount paid from a number that isn't the billing phone gets an order note. Tick "Also hold" to hold it too.</td></tr>
+                            <tr><td>Email staff about held orders</td><td>Emails staff who verify payments when an order is held.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>A held order's payment is recorded as normal: receipt, amount, stock. Only its status waits. Check it, then choose <strong>Payment checked: release the hold</strong> in the order actions on the order screen. Held orders show in the <strong>Held for review</strong> list on the Orders screen and in the Dashboard's Needs attention list. If the customer pays again while the order is held, it's recorded as a second payment for you to refund.</p>
                 </div>
 
                 <div id="feat-settlement" class="ozp-docs-feature">

@@ -253,6 +253,20 @@
       detail: '<p>Initiate a B2C (Business to Customer) M-Pesa transfer from the WooCommerce order screen. The refund goes directly to the customer\'s phone: no Safaricom portal access required. Partial refunds are supported.</p><p>When an order was paid more than once, the order screen lists each M-Pesa payment and lets you refund the one you choose, by reversal or B2C, up to what\'s left on that payment.</p><p>All refund transactions are logged on the order with M-Pesa reference codes. The B2C result callback updates the order note automatically so you have a full audit trail. Requires B2C credentials on your Daraja app.</p>',
     },
     {
+      id: 'refund-limits',
+      icon: icons.audit,
+      name: 'Refund limits and two approvers',
+      summary: 'Daily refund limits per person and per shop, and two approvers for big refunds.',
+      detail: '<p>Set a daily refund limit per person and for the whole shop. Over it, a refund waits for approval, administrators included. Above an amount you choose, two different people must approve before the money goes out, and neither can be the person who asked.</p><p>You can also send B2C refunds only to a phone number on the order. Every change to a limit is recorded and emailed to everyone who can approve refunds. Each limit is off until you set it.</p>',
+    },
+    {
+      id: 'risk-rules',
+      icon: icons.shield,
+      name: 'Risk rules',
+      summary: 'Hold big or unusual orders for review, block numbers and limit payment prompts.',
+      detail: '<p>Hold paid orders over an amount, repeat orders from one number, or orders paid from a number that isn\'t the billing phone. The payment is recorded as normal; staff release the order once they\'ve checked it.</p><p>Block numbers from payment prompts and B2C refunds, and limit how many prompts one number or one order can get, so nobody can use your shop to flood a phone with PIN requests. Every rule is off until you set it.</p>',
+    },
+    {
       id: 'analytics',
       icon: icons.chart,
       name: 'Analytics dashboard',
