@@ -213,7 +213,7 @@
             <!-- 4 -->
             <section id="credentials" class="ozp-docs-section">
                 <h2>4. Daraja Credentials Setup</h2>
-                <p>Go to <strong>OzuPay → Settings → Connection</strong>. OzuPay → Settings is organized into tabs: <strong>Features</strong> <span class="ozp-pro-badge">Pro</span> (an overview of what's on, with a link to where each feature is set up), <strong>Connection</strong> (Daraja Credentials below, business numbers, callbacks and Verify Callback IP, plus C2B URL Registration in Pro, Section 6), <strong>Checkout</strong> (the M-Pesa gateway fields, Section 5, M-Pesa on Delivery in Pro, and <strong>Payment options</strong>: the payment screen and the checkout features), <strong>Amounts and fees</strong> (amount rounding, plus the transaction fee in Pro), <strong>Refunds</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Alerts and reports</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Records and privacy</strong> (transaction logging, log retention, usage data, data on uninstall) and <strong>Tools</strong> <span class="ozp-pro-badge">Pro</span> (admin tools and integrations, sandbox testing, health check, export/import). The Free edition shows four tabs: Connection (with sandbox testing and the health check), Checkout, Amounts and Records and privacy. Each feature is switched on in its own card on the tab it belongs to (Section 7).</p>
+                <p>Go to <strong>OzuPay → Settings → Daraja connection</strong>. OzuPay → Settings is organized into tabs: <strong>Features</strong> <span class="ozp-pro-badge">Pro</span> (an overview of what's on, with a link to where each feature is set up), <strong>Daraja connection</strong> (Daraja Credentials below, business numbers, callbacks and Verify Callback IP, plus C2B URL Registration in Pro, Section 6), <strong>Checkout</strong> (the M-Pesa gateway fields, Section 5, M-Pesa on Delivery in Pro, and <strong>Payment options</strong>: the payment screen and the checkout features), <strong>Amounts and fees</strong> (amount rounding, plus the transaction fee in Pro), <strong>Refunds</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Alerts and reports</strong> <span class="ozp-pro-badge">Pro</span>, <strong>Records and privacy</strong> (transaction logging, log retention, usage data, data on uninstall) and <strong>Tools</strong> <span class="ozp-pro-badge">Pro</span> (admin tools and integrations, sandbox testing, health check, export/import). The Free edition shows four tabs: Daraja connection (with sandbox testing and the health check), Checkout, Amounts and Records and privacy. Each feature is switched on in its own card on the tab it belongs to (Section 7).</p>
 
                 <table class="ozp-docs-table">
                     <thead><tr><th>Field</th><th>Where to find it</th></tr></thead>
@@ -249,7 +249,7 @@
                         <tr><td>STK Push Retry Attempts</td><td>How many times OzuPay automatically retries the STK Push before falling back to manual payment options</td></tr>
                     </tbody>
                 </table>
-                <div class="ozp-docs-note"><strong>Transaction Logging</strong> and <strong>Verify Callback IP</strong> are not on this gateway screen. They are global settings in <strong>OzuPay → Settings</strong>: Verify Callback IP on the <strong>Connection</strong> tab, Transaction Logging on <strong>Records and privacy</strong> (Section 4).</div>
+                <div class="ozp-docs-note"><strong>Transaction Logging</strong> and <strong>Verify Callback IP</strong> are not on this gateway screen. They are global settings in <strong>OzuPay → Settings</strong>: Verify Callback IP on the <strong>Daraja connection</strong> tab, Transaction Logging on <strong>Records and privacy</strong> (Section 4).</div>
             </section>
 
             <!-- 6 -->
@@ -260,7 +260,7 @@
                     <li><strong>Validation URL</strong>: Safaricom asks OzuPay before accepting a payment</li>
                     <li><strong>Confirmation URL</strong>: Safaricom notifies OzuPay after payment is processed</li>
                 </ul>
-                <p>Go to <strong>OzuPay → Settings → Connection</strong> and scroll to the <strong>C2B URL Registration</strong> section, then click <strong>Register C2B URLs</strong>. Re-register whenever you switch environments or change your domain. There is no "Regenerate Callback Token" feature. The token generated on activation is permanent.</p>
+                <p>Go to <strong>OzuPay → Settings → Daraja connection</strong> and scroll to the <strong>C2B URL Registration</strong> section, then click <strong>Register C2B URLs</strong>. Re-register whenever you switch environments or change your domain. There is no "Regenerate Callback Token" feature. The token generated on activation is permanent.</p>
                 <div class="ozp-docs-note">Sandbox accepts registration but may not deliver callbacks actively. Use the Daraja portal's Simulate C2B tool for sandbox testing.</div>
                 <div class="ozp-docs-note">If your site's URL changes (e.g. a domain migration), OzuPay shows a "C2B callback URL prefix changed" admin notice on every admin screen until it's resolved. If you already re-registered from this tab, the notice clears on its own. If you separately confirmed with Safaricom that they have the current URL, click <strong>"Already registered — dismiss this notice"</strong> directly on the notice instead of returning to this tab.</div>
             </section>
@@ -369,7 +369,7 @@
 
                 <div id="feat-health" class="ozp-docs-feature">
                     <h3>Callback Health Alarm</h3>
-                    <p>If Safaricom's payment results stop reaching your site (a changed callback URL, a firewall or CDN rule, an expired token) customers still get the prompt and pay, but their orders sit unconfirmed and nothing tells you. This alarm watches for that. Set it up in <strong>OzuPay → Settings → Connection → Callback health alarm</strong>. It's off until you tick a check and fill in every number it needs. OzuPay doesn't pick any of them for you, and it won't save a ticked check with a number missing.</p>
+                    <p>If Safaricom's payment results stop reaching your site (a changed callback URL, a firewall or CDN rule, an expired token) customers still get the prompt and pay, but their orders sit unconfirmed and nothing tells you. This alarm watches for that. Set it up in <strong>OzuPay → Settings → Daraja connection → Callback health alarm</strong>. It's off until you tick a check and fill in every number it needs. OzuPay doesn't pick any of them for you, and it won't save a ticked check with a number missing.</p>
                     <table class="ozp-docs-table">
                         <thead><tr><th>Check</th><th>Raises the alarm when</th></tr></thead>
                         <tbody>
@@ -455,10 +455,10 @@
                 <h2>8. Going Live</h2>
                 <p>Use <strong>OzuPay → Go-Live Checklist</strong> to track progress. Steps in detail:</p>
                 <ol>
-                    <li>In <strong>OzuPay → Settings → Connection</strong>, under Daraja Credentials → Environment, switch to <strong>Production</strong>.</li>
+                    <li>In <strong>OzuPay → Settings → Daraja connection</strong>, under Daraja Credentials → Environment, switch to <strong>Production</strong>.</li>
                     <li>Enter your <strong>production credentials</strong> (Consumer Key, Consumer Secret, STK Passkey) from your live Daraja app. Leave fields blank to keep existing values.</li>
-                    <li>In <strong>OzuPay → Settings → Connection</strong>, C2B URL Registration section, click <strong>Register C2B URLs</strong> for production (required even if registered in sandbox).</li>
-                    <li>In <strong>OzuPay → Settings → Connection</strong>, callbacks section, set <strong>Verify Callback IP</strong> to Yes (this is a global OzuPay setting, not a per-gateway one).</li>
+                    <li>In <strong>OzuPay → Settings → Daraja connection</strong>, C2B URL Registration section, click <strong>Register C2B URLs</strong> for production (required even if registered in sandbox).</li>
+                    <li>In <strong>OzuPay → Settings → Daraja connection</strong>, callbacks section, set <strong>Verify Callback IP</strong> to Yes (this is a global OzuPay setting, not a per-gateway one).</li>
                     <li><strong>Test with a real transaction</strong>: place an order, enter a real Safaricom number, approve the STK Push.</li>
                     <li>In <strong>OzuPay → Transaction Log</strong>, confirm it shows <code>stk_initiated</code> (Result: 0) and <code>stk_confirmed</code> (Result: 0).</li>
                     <li><strong>Confirm order status</strong>: the test order should be Processing or Completed.</li>
@@ -1328,8 +1328,8 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
 
                 <h3>C2B payments not received</h3>
                 <ul>
-                    <li>Re-register C2B URLs: OzuPay → Settings → Connection, C2B URL Registration section → Register C2B URLs. Success message: "C2B URLs registered successfully with Safaricom."</li>
-                    <li>Confirm the shortcode matches the Business Shortcode on the Connection tab of OzuPay → Settings.</li>
+                    <li>Re-register C2B URLs: OzuPay → Settings → Daraja connection, C2B URL Registration section → Register C2B URLs. Success message: "C2B URLs registered successfully with Safaricom."</li>
+                    <li>Confirm the shortcode matches the Business Shortcode on the Daraja connection tab of OzuPay → Settings.</li>
                     <li>In sandbox, use Daraja's Simulate C2B tool for controlled testing.</li>
                 </ul>
 
