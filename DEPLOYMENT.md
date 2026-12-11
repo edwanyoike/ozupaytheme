@@ -138,6 +138,6 @@ theme-specific step.
 - `chown -R www-data:www-data` and verify with `find ! -user www-data` after every deploy,
   before the cache flush — every time, not just when something looks broken.
 - Commit and push normally for this repo (plain `git commit`/`git push` — there is no release
-  script to run instead, unlike the plugin repos). Still always surface deploy as an explicit
-  next step and get express permission before running any command in this file against the
-  live server — see "Always surface commit/push/deploy" in `ozulabs/STEERING.md`.
+  script to run instead, unlike the plugin repos). The agent deploys under the standing
+  authorization in "Autonomous release pipeline" (`ozulabs/STEERING.md`), with the full
+  ritual and a live check afterwards, and reports what it shipped.
