@@ -47,6 +47,7 @@
                             <li><a href="#feat-refund-limits">Refund Limits</a></li>
                             <li><a href="#feat-risk">Risk Rules</a></li>
                             <li><a href="#feat-settlement">Settlement Report</a></li>
+                            <li><a href="#feat-accounting">Accounting Exports</a></li>
                             <li><a href="#feat-menu">The OzuPay menu</a></li>
                             <li><a href="#feat-reports">Scheduled Reports</a></li>
                             <li><a href="#feat-pos-intro">POS API (intro)</a></li>
@@ -431,6 +432,22 @@
                         </tbody>
                     </table>
                     <p>Send it to email addresses you type in, to staff allowed to view reports (<strong>Team &amp; permissions</strong>), or both. <strong>Send the last report now</strong> sends the most recent period straight away. Safaricom's charges aren't shown: payment results don't include them.</p>
+                </div>
+
+                <div id="feat-accounting" class="ozp-docs-feature">
+                    <h3>Accounting Exports <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>Files your accounting tool can import, from the <strong>Export</strong> menu on the OzuPay Dashboard. They cover the dates and environment the Dashboard is showing.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Export</th><th>What's in it</th></tr></thead>
+                        <tbody>
+                            <tr><td>Xero bank statement CSV</td><td>Date, Amount, Payee, Description, Reference. Import it as a bank statement on your M-Pesa account in Xero.</td></tr>
+                            <tr><td>QuickBooks Online bank CSV</td><td>Date, Description, Amount, for QuickBooks' bank file upload.</td></tr>
+                            <tr><td>Zoho Books bank statement CSV</td><td>Date, Reference Number, Payee, Description, Deposits, Withdrawals.</td></tr>
+                            <tr><td>Accounting journal CSV</td><td>A debit and a credit line for every payment and refund, using your account names, for tools that import journals.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Bank statement files have one line per payment or refund, with refunds as minus amounts. The reference is the M-Pesa receipt and the description names the order, so your accounting tool's bank rules can match them. Payments, refunds, M-Pesa on Delivery deposits and Paybill or Till payments not linked to an order are all included. In the journal, deposits sit in a customer deposits account until the order is completed, then move to sales.</p>
+                    <p>Set it up in <strong>OzuPay → Settings → Alerts and reports → Accounting exports</strong>: the date format your tool expects (every export needs it) and, for the journal, the names of your M-Pesa, sales, customer deposits, refunds and unlinked payments accounts, exactly as they're named in your accounting tool. Nothing is filled in for you, and an export tells you what's missing. Safaricom's charges aren't included: payment results don't say what they were.</p>
                 </div>
 
                 <div id="feat-menu" class="ozp-docs-feature">
