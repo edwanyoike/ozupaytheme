@@ -42,6 +42,8 @@
                             <li><a href="#feat-analytics">Analytics</a></li>
                             <li><a href="#feat-admin-tools">Admin Tools</a></li>
                             <li><a href="#feat-alerts">Failure Alerts</a></li>
+                            <li><a href="#feat-health">Callback Health Alarm</a></li>
+                            <li><a href="#feat-audit">Staff Audit Trail</a></li>
                             <li><a href="#feat-reports">Scheduled Reports</a></li>
                             <li><a href="#feat-pos-intro">POS API (intro)</a></li>
                             <li><a href="#feat-export-import">Export / Import Settings</a></li>
@@ -81,6 +83,7 @@
                             <li><a href="#wh-c2b">C2B topics</a></li>
                             <li><a href="#wh-refund">Refund topics</a></li>
                             <li><a href="#wh-order">Order Status topics</a></li>
+                            <li><a href="#wh-health">Health topics</a></li>
                             <li><a href="#wh-platforms">Zapier &amp; Make</a></li>
                         </ul>
                     </li>
@@ -359,6 +362,39 @@
                 <div id="feat-alerts" class="ozp-docs-feature">
                     <h3>Admin Failure Alerts <span class="ozp-pro-badge">Pro</span></h3>
                     <p>Sends an email when: an STK Push initiation fails, an order was cancelled but later paid anyway, or STK Push succeeded but the confirmation callback never arrived. There is currently no alert for a failed B2C refund or a callback rejected by IP filtering. No configuration needed beyond enabling the feature. Alerts go to OzuPay's Notification Email if set, otherwise your site's admin email, not specifically WooCommerce's Store email field.</p>
+                </div>
+
+                <div id="feat-health" class="ozp-docs-feature">
+                    <h3>Callback Health Alarm</h3>
+                    <p>If Safaricom's payment results stop reaching your site (a changed callback URL, a firewall or CDN rule, an expired token) customers still get the prompt and pay, but their orders sit unconfirmed and nothing tells you. This alarm watches for that. Set it up in <strong>OzuPay → Settings → Connection → Callback health alarm</strong>. It's off until you tick a check and fill in every number it needs. OzuPay doesn't pick any of them for you, and it won't save a ticked check with a number missing.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Check</th><th>Raises the alarm when</th></tr></thead>
+                        <tbody>
+                            <tr><td>Payment prompts with no results</td><td>At least your minimum number of prompts went out in the look-back hours and not one result came back. Prompts sent in the current hour aren't counted yet, so a prompt sent a minute ago can't trigger it.</td></tr>
+                            <tr><td>Paybill/Till notifications dropped <span class="ozp-pro-badge">Pro</span></td><td>Notifications in the look-back hours fell by your chosen percentage compared with the same hours a set number of days earlier (7 compares with the same weekday). It only compares when the earlier hours had at least your minimum.</td></tr>
+                            <tr><td>Background jobs overdue</td><td>One of OzuPay's scheduled jobs (payment rechecks, token refresh and others) is later than your tolerance. That usually means WP-Cron isn't running.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Only results that pass OzuPay's callback checks count, so a forged request can't hide a real outage. You're told once per problem, and again when it clears: by a notice on the dashboard and OzuPay screens, and in Pro also by email (your own list of addresses, staff who manage the connection, or both) and by webhook (<a href="#wh-health">Health topics</a>). The <strong>Health Check</strong> table shows the alarm's current state.</p>
+                    <div class="ozp-docs-note">The checks run on WP-Cron. If WP-Cron has stopped, an administrator opening any admin page runs a check that's two intervals late, so a dead WP-Cron still gets reported.</div>
+                </div>
+
+                <div id="feat-audit" class="ozp-docs-feature">
+                    <h3>Staff Audit Trail <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>OzuPay records every staff action that moves money or changes how money moves, with who did it and when. Find it under <strong>OzuPay → Reconciliation → Audit Trail</strong>. There's no setting to turn it off.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Recorded</th><th>Includes</th></tr></thead>
+                        <tbody>
+                            <tr><td>Refunds</td><td>Requests, approvals, rejections, withdrawals, and refunds sent without approval, with the reason given.</td></tr>
+                            <tr><td>Payments</td><td>Paybill/Till payments linked to an order (from the admin or the POS app), short payments accepted, and M-Pesa codes confirmed or rejected.</td></tr>
+                            <tr><td>Customer contact</td><td>Payment prompts sent by staff (only the last three digits of the phone are kept), payment and delivery links created or revoked, and QR codes generated.</td></tr>
+                            <tr><td>Setup</td><td>Settings changes with the old and new value, a changed callback token, C2B URL registration, and permission changes. Credentials are never recorded, only that they changed.</td></tr>
+                            <tr><td>POS</td><td>The first request from each new POS API key.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Filter by staff member, action, order ID and date. <strong>Export CSV</strong> and <strong>Print or save as PDF</strong> need the reports permission as well. Each order also shows its own entries in the <strong>OzuPay staff history</strong> box on the order screen.</p>
+                    <p>Each entry is linked to the one before it. <strong>Check integrity</strong> tells you if any entry was edited or deleted outside OzuPay. The page also shows the latest entry's fingerprint: keep a copy of it somewhere else and you can later prove nothing before it changed.</p>
+                    <p>In <strong>Settings → Records and privacy → Staff audit trail</strong> you choose whether staff IP addresses are kept (in full, shortened, or not at all) and how many days entries are kept. Until you choose, no IP is stored and nothing is deleted. KRA expects business records to be kept for at least five years, so check your own obligations before setting a shorter period.</p>
                 </div>
 
                 <div id="feat-reports" class="ozp-docs-feature">
@@ -1185,6 +1221,24 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
                 </div>
 
                 <!-- Platforms -->
+                <!-- Health -->
+                <div id="wh-health" class="ozp-docs-feature">
+                    <h3>Health topics (<code>ozupay.health.*</code>) <span class="ozp-pro-badge">Pro</span></h3>
+                    <p><code>ozupay.health.alarm</code> fires when the <a href="#feat-health">Callback Health Alarm</a> finds a new problem, and <code>ozupay.health.cleared</code> when that problem is gone. They're only sent when <strong>Send a webhook</strong> is ticked in the alarm settings. There's no order in the payload; the alarm is under <code>health</code>, and <code>check</code> is <code>stk</code>, <code>c2b</code> or <code>jobs</code>.</p>
+                    <pre class="ozp-docs-pre"><code>{
+  "topic": "ozupay.health.alarm",
+  "health": {
+    "status": "raised",
+    "check": "stk",
+    "label": "Payment prompt results are not arriving",
+    "detail": "4 payment prompts were sent in the last 2 hours and no result came back from Safaricom.",
+    "numbers": { "prompts_sent": 4, "callbacks": 0, "window_hours": 2 },
+    "since": "2027-01-06T08:00:00+00:00",
+    "site": "https://shop.example/"
+  }
+}</code></pre>
+                </div>
+
                 <div id="wh-platforms" class="ozp-docs-feature">
                     <h3>Zapier integration</h3>
                     <ol>

@@ -151,6 +151,7 @@
   var icons = {
     phone:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
     store:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>',
+    audit:    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>',
     shield:   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8-8 11-4.5-3-8-6-8-11V5z"/><path d="M9 12l2 2 4-4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     hpos:     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>',
     sandbox:  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9c0 6-12 3-12 9"/></svg>',
@@ -205,6 +206,13 @@
       name: 'Callback IP security',
       summary: 'Only Safaricom\'s published Daraja IP ranges are accepted on your callback endpoint.',
       detail: '<p>Every inbound callback from Daraja is validated against Safaricom\'s published IP range before any order status change is applied. Requests from unknown IPs are rejected and logged: no order is falsely marked paid from a spoofed request.</p><p>The IP allowlist is applied on both the STK callback and the C2B confirmation endpoints. No configuration is required: the check is on by default.</p>',
+    },
+    {
+      id: 'callback-health',
+      icon: icons.shield,
+      name: 'Callback health alarm',
+      summary: 'Tells you when Safaricom\'s payment results stop reaching your site, or OzuPay\'s background jobs stop running.',
+      detail: '<p>If prompts keep going out and no results come back, or a scheduled job (payment rechecks, token refresh) runs late, OzuPay raises an alarm on the dashboard and clears it when things recover. You choose every threshold: how many prompts, how many hours, how late is too late. Nothing is switched on until you set it.</p><p>Pro adds a check for a drop in Paybill/Till notifications against the same hours a week earlier, plus email and webhook alerts.</p>'
     },
     {
       id: 'sandbox',
@@ -313,6 +321,13 @@
       name: 'Manual C2B matching',
       summary: 'Assign an unmatched C2B payment to a WooCommerce order when automatic matching fails.',
       detail: '<p>When an automatic C2B match fails (wrong account reference entered by the customer, Daraja delay, or a reference format mismatch), an admin can manually assign the Daraja C2B transaction to the correct order from the OzuPay admin panel.</p><p>The payment is applied to the order and its status updated to reflect the confirmed payment. The manual assignment is recorded on the order note with the M-Pesa transaction reference for audit purposes.</p>',
+    },
+    {
+      id: 'audit-trail',
+      icon: icons.audit,
+      name: 'Staff audit trail',
+      summary: 'See who refunded, matched, confirmed or changed what, and when. It can\'t be switched off.',
+      detail: '<p>Every staff action that moves money or changes how money moves is recorded: refund requests, approvals and rejections, refunds sent without approval, payments linked to orders (including short payments accepted), M-Pesa codes confirmed or rejected, prompts sent, payment links and QR codes, settings changes and permission changes. Credentials are never recorded, only that they changed.</p><p>Find it under <strong>Reconciliation → Audit Trail</strong>. Filter by staff member, action, order and date, export to CSV or print to PDF, and see each order\'s own history on the order screen. Each entry is linked to the one before it, so <strong>Check integrity</strong> shows if an entry was edited or deleted outside OzuPay.</p><p>You choose whether staff IP addresses are kept (in full, shortened, or not at all) and how long entries are kept. Until you choose, no IP is stored and nothing is deleted.</p>',
     },
     {
       id: 'dev-licences',
