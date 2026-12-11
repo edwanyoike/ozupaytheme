@@ -45,7 +45,7 @@
 @media(min-width:900px){.ofp-grid{grid-template-columns:repeat(3,1fr);}}
 
 /* Cards */
-.ofp-card{background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;}
+.ofp-card{background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s;cursor:pointer;}
 .ofp-card:hover{border-color:var(--og);box-shadow:0 8px 24px -10px rgba(0,166,81,.18);}
 .ofp-section--free .ofp-card{background:var(--slate-50);}
 .ofp-section--free .ofp-card:hover{background:#fff;}
@@ -392,9 +392,11 @@
     }
 
     document.addEventListener( 'click', function (e) {
-      var btn = e.target.closest( '.ofp-readmore' );
-      if ( btn ) {
-        openModal( btn.closest( '.ofp-card' ).dataset.id, true, btn );
+      // The whole card opens the details, not only "Read more". Focus goes
+      // back to the card's "Read more" button when the details close.
+      var card = e.target.closest( '.ofp-card' );
+      if ( card ) {
+        openModal( card.dataset.id, true, card.querySelector( '.ofp-readmore' ) );
         return;
       }
       if ( e.target === backdrop ) {
