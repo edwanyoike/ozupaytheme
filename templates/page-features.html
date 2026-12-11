@@ -215,6 +215,13 @@
       detail: '<p>If prompts keep going out and no results come back, or a scheduled job (payment rechecks, token refresh) runs late, OzuPay raises an alarm on the dashboard and clears it when things recover. You choose every threshold: how many prompts, how many hours, how late is too late. Nothing is switched on until you set it.</p><p>Pro adds a check for a drop in Paybill/Till notifications against the same hours a week earlier, plus email and webhook alerts.</p>'
     },
     {
+      id: 'settlement-report',
+      icon: icons.report,
+      name: 'Settlement report',
+      summary: 'A daily, weekly or monthly email of money in, refunds out and what needs attention.',
+      detail: '<p>Money in by how it was paid, refunds out by method, the net, and a list of what needs attention: payments not linked to an order, orders paid more than their total, part-paid orders, refunds waiting or with no answer. It can also show your M-Pesa account balance.</p><p>You choose how often it\'s sent, when, what\'s in it, who gets it and whether a CSV is attached. It\'s off until you set it up.</p>',
+    },
+    {
       id: 'sandbox',
       icon: icons.sandbox,
       name: 'Sandbox & production environments',
@@ -327,7 +334,7 @@
       icon: icons.audit,
       name: 'Staff audit trail',
       summary: 'See who refunded, matched, confirmed or changed what, and when. It can\'t be switched off.',
-      detail: '<p>Every staff action that moves money or changes how money moves is recorded: refund requests, approvals and rejections, refunds sent without approval, payments linked to orders (including short payments accepted), M-Pesa codes confirmed or rejected, prompts sent, payment links and QR codes, settings changes and permission changes. Credentials are never recorded, only that they changed.</p><p>Find it under <strong>Reconciliation → Audit Trail</strong>. Filter by staff member, action, order and date, export to CSV or print to PDF, and see each order\'s own history on the order screen. Each entry is linked to the one before it, so <strong>Check integrity</strong> shows if an entry was edited or deleted outside OzuPay.</p><p>You choose whether staff IP addresses are kept (in full, shortened, or not at all) and how long entries are kept. Until you choose, no IP is stored and nothing is deleted.</p>',
+      detail: '<p>Every staff action that moves money or changes how money moves is recorded: refund requests, approvals and rejections, refunds sent without approval, payments linked to orders (including short payments accepted), M-Pesa codes confirmed or rejected, prompts sent, payment links and QR codes, settings changes and permission changes. Credentials are never recorded, only that they changed.</p><p>Find it under <strong>Team &amp; permissions → Audit Trail</strong>. Filter by staff member, action, order and date, export to CSV or print to PDF, and see each order\'s own history on the order screen. Each entry is linked to the one before it, so <strong>Check integrity</strong> shows if an entry was edited or deleted outside OzuPay.</p><p>You choose whether staff IP addresses are kept (in full, shortened, or not at all) and how long entries are kept. Until you choose, no IP is stored and nothing is deleted.</p>',
     },
     {
       id: 'dev-licences',

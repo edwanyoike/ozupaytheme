@@ -44,6 +44,8 @@
                             <li><a href="#feat-alerts">Failure Alerts</a></li>
                             <li><a href="#feat-health">Callback Health Alarm</a></li>
                             <li><a href="#feat-audit">Staff Audit Trail</a></li>
+                            <li><a href="#feat-settlement">Settlement Report</a></li>
+                            <li><a href="#feat-menu">The OzuPay menu</a></li>
                             <li><a href="#feat-reports">Scheduled Reports</a></li>
                             <li><a href="#feat-pos-intro">POS API (intro)</a></li>
                             <li><a href="#feat-export-import">Export / Import Settings</a></li>
@@ -380,9 +382,30 @@
                     <div class="ozp-docs-note">The checks run on WP-Cron. If WP-Cron has stopped, an administrator opening any admin page runs a check that's two intervals late, so a dead WP-Cron still gets reported.</div>
                 </div>
 
+                <div id="feat-settlement" class="ozp-docs-feature">
+                    <h3>Settlement Report <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>An email that sums up your M-Pesa money for a day, a week or a month. Set it up in <strong>OzuPay → Settings → Alerts and reports → Settlement report</strong>. It's off until you choose how often it's sent (daily, weekly on Mondays, or monthly on the 1st), the time, what's in it, who gets it and whether a CSV is attached. OzuPay doesn't pick any of these for you.</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Section</th><th>Shows</th></tr></thead>
+                        <tbody>
+                            <tr><td>Money in</td><td>Live payments by how they were paid (prompt, Paybill or Till, manual code, POS, delivery) and what they paid for (full, deposit, balance).</td></tr>
+                            <tr><td>Money out</td><td>Confirmed refunds by method (B2C or reversal), and the net.</td></tr>
+                            <tr><td>Needs attention</td><td>Paybill or Till payments not linked to an order, orders paid more than their total, part-paid orders still short, refunds waiting for Safaricom or with no answer, refund requests waiting for approval, and M-Pesa codes waiting to be checked. Each links to its admin screen.</td></tr>
+                            <tr><td>M-Pesa balance</td><td>Your account balance when the report was made, from Safaricom's Account Balance API. It needs the refund and payout (initiator) credentials and the shortcode to check.</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Send it to email addresses you type in, to staff allowed to view reports (<strong>Team &amp; permissions</strong>), or both. <strong>Send the last report now</strong> sends the most recent period straight away. Safaricom's charges aren't shown: payment results don't include them.</p>
+                </div>
+
+                <div id="feat-menu" class="ozp-docs-feature">
+                    <h3>The OzuPay menu</h3>
+                    <p>In Pro, the OzuPay menu has <strong>Dashboard</strong>, <strong>Transaction Log</strong> (with an M-Pesa Transactions tab), <strong>Reconciliation</strong>, <strong>Refunds &amp; payouts</strong> (refunds and refund approvals, shown when M-Pesa refunds are on), <strong>Settings</strong>, <strong>Team &amp; permissions</strong> (with the Audit Trail), <strong>Integrations</strong> (webhooks), <strong>Help &amp; setup</strong> and <strong>License</strong>. Each person only sees the entries they're allowed to open.</p>
+                    <p>The Dashboard starts with a <strong>Needs attention</strong> list: payments not linked to an order, codes waiting to be checked, part-paid orders, refund requests waiting, refunds with no answer from Safaricom, Sandbox mode, Paybill or Till URLs that need registering again, licence problems, and features switched on but not set up. Each item links to where you fix it, and each person only sees what they can act on.</p>
+                </div>
+
                 <div id="feat-audit" class="ozp-docs-feature">
                     <h3>Staff Audit Trail <span class="ozp-pro-badge">Pro</span></h3>
-                    <p>OzuPay records every staff action that moves money or changes how money moves, with who did it and when. Find it under <strong>OzuPay → Reconciliation → Audit Trail</strong>. There's no setting to turn it off.</p>
+                    <p>OzuPay records every staff action that moves money or changes how money moves, with who did it and when. Find it under <strong>OzuPay → Team &amp; permissions → Audit Trail</strong>. There's no setting to turn it off.</p>
                     <table class="ozp-docs-table">
                         <thead><tr><th>Recorded</th><th>Includes</th></tr></thead>
                         <tbody>
@@ -936,7 +959,7 @@
                     <p>Webhooks are a premium feature built on WooCommerce's native webhook system (extra topics/resources, not a separate delivery mechanism).</p>
                     <ol>
                         <li>Switch on <strong>Webhook Enrichment</strong> on the <strong>Tools</strong> tab (OzuPay's topics appear in the dropdown regardless; this toggle only controls whether the <code>ozupay</code> payload data is attached).</li>
-                        <li>Go to <strong>OzuPay → Webhooks</strong> → <strong>Add Webhook</strong>.</li>
+                        <li>Go to <strong>OzuPay → Integrations</strong> → <strong>Add Webhook</strong>.</li>
                         <li>Enter: Name, Delivery URL (HTTPS, publicly reachable), Secret (your chosen signing key), Topic.</li>
                         <li>Click Save. There is no test-ping-on-save: trigger a real event to confirm delivery.</li>
                     </ol>
@@ -1245,7 +1268,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
                     <ol>
                         <li>In Zapier, create a Zap. Trigger app: <strong>Webhooks by Zapier</strong> → <strong>Catch Hook</strong>.</li>
                         <li>Copy the Zapier webhook URL.</li>
-                        <li>In OzuPay → Webhooks, create a webhook with the Zapier URL as Delivery URL and set your topic.</li>
+                        <li>In OzuPay → Integrations, create a webhook with the Zapier URL as Delivery URL and set your topic.</li>
                         <li>Click <strong>Test Trigger</strong> in Zapier. Place a test order or trigger an event in your store.</li>
                         <li>Zapier captures the payload: map the fields (e.g. <code>ozupay.mpesa.receipt</code>, <code>order_total</code>) to your Zap actions.</li>
                     </ol>
@@ -1254,7 +1277,7 @@ X-WC-Webhook-Source: https://yourstore.co.ke</code></pre>
                     <ol>
                         <li>Create a new scenario in Make. Add a <strong>Webhooks → Custom Webhook</strong> module as the trigger.</li>
                         <li>Click <strong>Add</strong> and copy the webhook URL.</li>
-                        <li>In OzuPay → Webhooks, create a webhook with the Make URL.</li>
+                        <li>In OzuPay → Integrations, create a webhook with the Make URL.</li>
                         <li>Click <strong>Run Once</strong> in Make and trigger a test event.</li>
                         <li>Make captures the payload structure: use the visual mapper to route fields to subsequent modules.</li>
                     </ol>
