@@ -428,10 +428,11 @@
                             <tr><td>Money in</td><td>Live payments by how they were paid (prompt, Paybill or Till, manual code, POS, delivery) and what they paid for (full, deposit, balance).</td></tr>
                             <tr><td>Money out</td><td>Confirmed refunds by method (B2C or reversal), and the net.</td></tr>
                             <tr><td>Needs attention</td><td>Paybill or Till payments not linked to an order, orders paid more than their total, part-paid orders still short, refunds waiting for Safaricom or with no answer, refund requests waiting for approval, and M-Pesa codes waiting to be checked. Each links to its admin screen.</td></tr>
+                            <tr><td>Estimated Safaricom charges</td><td>What Safaricom probably charged for payments received and B2C refunds, and the net after them, worked out from the tariff you enter under <strong>Amounts and fees → Safaricom charges</strong>. Marked as estimated; reversals aren't priced.</td></tr>
                             <tr><td>M-Pesa balance</td><td>Your account balance when the report was made, from Safaricom's Account Balance API. It needs the refund and payout (initiator) credentials and the shortcode to check.</td></tr>
                         </tbody>
                     </table>
-                    <p>Send it to email addresses you type in, to staff allowed to view reports (<strong>Team &amp; permissions</strong>), or both. <strong>Send the last report now</strong> sends the most recent period straight away. Safaricom's charges aren't shown: payment results don't include them.</p>
+                    <p>Send it to email addresses you type in, to staff allowed to view reports (<strong>Team &amp; permissions</strong>), or both. <strong>Send the last report now</strong> sends the most recent period straight away. Safaricom doesn't report its charges, so they're only shown as estimates, and only when you tick that section and enter your tariff.</p>
                 </div>
 
                 <div id="feat-accounting" class="ozp-docs-feature">
@@ -447,7 +448,8 @@
                         </tbody>
                     </table>
                     <p>Bank statement files have one line per payment or refund, with refunds as minus amounts. The reference is the M-Pesa receipt and the description names the order, so your accounting tool's bank rules can match them. Payments, refunds, M-Pesa on Delivery deposits and Paybill or Till payments not linked to an order are all included. In the journal, deposits sit in a customer deposits account until the order is completed, then move to sales.</p>
-                    <p>Set it up in <strong>OzuPay → Settings → Alerts and reports → Accounting exports</strong>: the date format your tool expects (every export needs it) and, for the journal, the names of your M-Pesa, sales, customer deposits, refunds and unlinked payments accounts, exactly as they're named in your accounting tool. Nothing is filled in for you, and an export tells you what's missing. Safaricom's charges aren't included: payment results don't say what they were.</p>
+                    <p>Set it up in <strong>OzuPay → Settings → Alerts and reports → Accounting exports</strong>: the date format your tool expects (every export needs it) and, for the journal, the names of your M-Pesa, sales, customer deposits, refunds and unlinked payments accounts, exactly as they're named in your accounting tool. Nothing is filled in for you, and an export tells you what's missing. If you've entered your Safaricom tariff, the journal also gets an estimated charge line for each payment and B2C refund, to a Safaricom charges account you name. Bank statement files never include estimates.</p>
+                    <p><strong>Safaricom charges:</strong> in <strong>OzuPay → Settings → Amounts and fees → Safaricom charges</strong>, type the bands from your own M-Pesa tariff, one per line, for payments you receive and for B2C transfers: <code>101-500: 5</code> for a fixed charge or <code>501-150000: 0.55% max 200</code> for a percentage with a cap. Overlapping or unreadable bands aren't saved. Both are empty until you fill them in, and they never change what customers pay.</p>
                 </div>
 
                 <div id="feat-menu" class="ozp-docs-feature">
