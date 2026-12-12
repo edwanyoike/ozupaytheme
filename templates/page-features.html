@@ -267,6 +267,13 @@
       detail: '<p>Set a daily refund limit per person and for the whole shop. Over it, a refund waits for approval, administrators included. Above an amount you choose, two different people must approve before the money goes out, and neither can be the person who asked.</p><p>You can also send B2C refunds only to a phone number on the order. Every change to a limit is recorded and emailed to everyone who can approve refunds. Each limit is off until you set it.</p>',
     },
     {
+      id: 'payouts',
+      icon: icons.refund,
+      name: 'Bulk payouts',
+      summary: 'Pay vendors, riders or commissions to many phones at once, with a second person approving.',
+      detail: '<p>Upload a CSV of phones and amounts and every line is checked before anything is saved: the number, the amount, duplicates and your blocked numbers. A second person approves each batch, and nobody can approve their own.</p><p>Payouts go out one at a time with the gap you choose. Pause, resume or stop a batch and set a daily limit. A payout with no answer is never sent twice: you check the M-Pesa portal and mark it. Export the results with receipts. Nobody can send payouts until you grant the permission.</p>',
+    },
+    {
       id: 'risk-rules',
       icon: icons.shield,
       name: 'Risk rules',

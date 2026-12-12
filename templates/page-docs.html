@@ -46,6 +46,7 @@
                             <li><a href="#feat-audit">Staff Audit Trail</a></li>
                             <li><a href="#feat-refund-limits">Refund Limits</a></li>
                             <li><a href="#feat-risk">Risk Rules</a></li>
+                            <li><a href="#feat-payouts">Payouts</a></li>
                             <li><a href="#feat-settlement">Settlement Report</a></li>
                             <li><a href="#feat-accounting">Accounting Exports</a></li>
                             <li><a href="#feat-menu">The OzuPay menu</a></li>
@@ -435,6 +436,25 @@
                     <p>Send it to email addresses you type in, to staff allowed to view reports (<strong>Team &amp; permissions</strong>), or both. <strong>Send the last report now</strong> sends the most recent period straight away. Safaricom doesn't report its charges, so they're only shown as estimates, and only when you tick that section and enter your tariff.</p>
                 </div>
 
+                <div id="feat-payouts" class="ozp-docs-feature">
+                    <h3>Payouts <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>Pay many phones at once from your B2C account: vendor payouts, rider earnings, commissions or rewards. Find it under <strong>OzuPay → Payouts</strong>. It uses the refund and payout credentials (Initiator Name and Security Credential) under <strong>Settings → Daraja connection</strong>.</p>
+                    <p><strong>Who can use it:</strong> two permissions in <strong>Team &amp; permissions</strong>, <em>Send payouts</em> and <em>Approve payouts</em>. No role has them, administrators included, until you grant them.</p>
+                    <p><strong>Set it up</strong> in <strong>OzuPay → Settings → Refunds → Payouts</strong>. Everything is empty until you fill it in:</p>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td>Largest single payout</td><td>No line in a batch can be more than this. Needed before any batch can be created.</td></tr>
+                            <tr><td>Seconds between payouts</td><td>Payouts go out one at a time with this gap. Needed before sending.</td></tr>
+                            <tr><td>Approval needed for batches over</td><td>Batches over this total need a second person. Leave it empty and every batch needs approval.</td></tr>
+                            <tr><td>Most paid out in a day</td><td>Sending pauses before a payout that would go over it. Empty means no daily limit.</td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Making a batch:</strong> upload a CSV or paste the lines, one payout per line: <code>phone,amount,name,reference</code> (name and reference are optional, a header line is fine). Every line is checked: a Kenyan mobile number, whole shillings from KES 10 up to your largest single payout, no number twice, and nothing on your blocked numbers list. If any line fails, nothing is saved and you get the list of lines to fix. A batch that passes shows its total and, if you've entered your B2C tariff, the estimated Safaricom charges.</p>
+                    <p><strong>Approval and sending:</strong> send the batch for approval; someone else with <em>Approve payouts</em> gets an email and approves or rejects it. Nobody can approve their own batch. Once approved, <strong>Send payouts now</strong> starts sending. You can pause, resume or stop a batch at any time. Sending pauses by itself at your daily limit, after three failures in a row, or if Safaricom refuses the credentials.</p>
+                    <p><strong>When Safaricom doesn't answer:</strong> a payout with no answer is never sent again on its own, because it may already have gone through. Check it in the M-Pesa portal, then mark it <strong>It was paid</strong> (with the 10-character receipt) or <strong>Not paid</strong>. Only a payout that failed can be sent again. <strong>Export results</strong> gives a CSV with each payout's status, receipt and the name Safaricom returned.</p>
+                </div>
+
                 <div id="feat-accounting" class="ozp-docs-feature">
                     <h3>Accounting Exports <span class="ozp-pro-badge">Pro</span></h3>
                     <p>Files your accounting tool can import, from the <strong>Export</strong> menu on the OzuPay Dashboard. They cover the dates and environment the Dashboard is showing.</p>
@@ -454,7 +474,7 @@
 
                 <div id="feat-menu" class="ozp-docs-feature">
                     <h3>The OzuPay menu</h3>
-                    <p>In Pro, the OzuPay menu has <strong>Dashboard</strong>, <strong>Transaction Log</strong> (with an M-Pesa Transactions tab), <strong>Reconciliation</strong>, <strong>Refunds &amp; payouts</strong> (refunds and refund approvals, shown when M-Pesa refunds are on), <strong>Settings</strong>, <strong>Team &amp; permissions</strong> (with the Audit Trail), <strong>Integrations</strong> (webhooks), <strong>Help &amp; setup</strong> and <strong>License</strong>. Each person only sees the entries they're allowed to open.</p>
+                    <p>In Pro, the OzuPay menu has <strong>Dashboard</strong>, <strong>Transaction Log</strong> (with an M-Pesa Transactions tab), <strong>Reconciliation</strong>, <strong>Refunds &amp; payouts</strong> (refunds and refund approvals, shown when M-Pesa refunds are on), <strong>Payouts</strong> (for staff granted Send or Approve payouts), <strong>Settings</strong>, <strong>Team &amp; permissions</strong> (with the Audit Trail), <strong>Integrations</strong> (webhooks), <strong>Help &amp; setup</strong> and <strong>License</strong>. Each person only sees the entries they're allowed to open.</p>
                     <p>The Dashboard starts with a <strong>Needs attention</strong> list: payments not linked to an order, codes waiting to be checked, part-paid orders, refund requests waiting, refunds with no answer from Safaricom, Sandbox mode, Paybill or Till URLs that need registering again, licence problems, and features switched on but not set up. Each item links to where you fix it, and each person only sees what they can act on.</p>
                 </div>
 
