@@ -38,7 +38,7 @@
                             <li><a href="#feat-cod">M-Pesa on Delivery</a></li>
                             <li><a href="#feat-c2b">C2B Fallback</a></li>
                             <li><a href="#feat-manual">Manual Verification</a></li>
-                            <li><a href="#feat-b2c">B2C Auto-Refunds</a></li>
+                            <li><a href="#feat-b2c">M-Pesa Auto-Refunds</a></li>
                             <li><a href="#feat-analytics">Analytics</a></li>
                             <li><a href="#feat-admin-tools">Admin Tools</a></li>
                             <li><a href="#feat-alerts">Failure Alerts</a></li>
@@ -121,7 +121,8 @@
                     <tbody>
                         <tr><td>M-Pesa Express (STK Push)</td><td>All payment flows</td></tr>
                         <tr><td>C2B</td><td>C2B Buy Goods Fallback + C2B URL registration</td></tr>
-                        <tr><td>B2C</td><td>B2C Auto-Refunds feature only</td></tr>
+                        <tr><td>B2C</td><td>Refunds sent by B2C, and Payouts</td></tr>
+                        <tr><td>Transaction Reversal</td><td>Refunds sent by Reversal</td></tr>
                     </tbody>
                 </table>
 
@@ -336,9 +337,9 @@
                 </div>
 
                 <div id="feat-b2c" class="ozp-docs-feature">
-                    <h3>B2C Auto-Refunds <span class="ozp-pro-badge">Pro</span></h3>
-                    <p>WooCommerce refunds trigger automatic M-Pesa payments to the customer's phone via Daraja B2C.</p>
-                    <p>Switch on <strong>B2C Automatic Refunds</strong> on the <strong>Refunds</strong> tab. The credential fields then appear inline under that feature card (there is no separate "B2C" tab).</p>
+                    <h3>M-Pesa Auto-Refunds <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>WooCommerce refunds send the customer's money back over M-Pesa automatically: either by reversing the original payment, or by a new B2C payment to their phone. You choose which under <strong>Method</strong>. Both use the Initiator Name and Security Credential below.</p>
+                    <p>Switch on <strong>M-Pesa Automatic Refunds</strong> on the <strong>Refunds</strong> tab. The credential fields then appear inline under that feature card (there is no separate "B2C" tab).</p>
                     <table class="ozp-docs-table">
                         <thead><tr><th>Setting</th><th>Where to find it</th></tr></thead>
                         <tbody>
