@@ -490,11 +490,31 @@
                             <tr><td>Customer contact</td><td>Payment prompts sent by staff (only the last three digits of the phone are kept), payment and delivery links created or revoked, and QR codes generated.</td></tr>
                             <tr><td>Setup</td><td>Settings changes with the old and new value, a changed callback token, C2B URL registration, and permission changes. Credentials are never recorded, only that they changed.</td></tr>
                             <tr><td>POS</td><td>The first request from each new POS API key.</td></tr>
+                            <tr><td>Money sent</td><td>Every payout and refund gets an entry just before OzuPay asks M-Pesa to send it, and another with M-Pesa's answer, linked by the same reference.</td></tr>
+                            <tr><td>People and the plugin</td><td>Sign-ins and failed sign-ins of people who can send or approve money; staff accounts created, deleted or given another role, email or password; the plugin activated, deactivated, updated or deleted; settings exported or imported.</td></tr>
                         </tbody>
                     </table>
                     <p>Filter by staff member, action, order ID and date. <strong>Export CSV</strong> and <strong>Print or save as PDF</strong> need the reports permission as well. Each order also shows its own entries in the <strong>OzuPay staff history</strong> box on the order screen.</p>
-                    <p>Each entry is linked to the one before it. <strong>Check integrity</strong> tells you if any entry was edited or deleted outside OzuPay. The page also shows the latest entry's fingerprint: keep a copy of it somewhere else and you can later prove nothing before it changed.</p>
-                    <p>In <strong>Settings → Records and privacy → Staff audit trail</strong> you choose whether staff IP addresses are kept (in full, shortened, or not at all) and how many days entries are kept. Until you choose, no IP is stored and nothing is deleted. KRA expects business records to be kept for at least five years, so check your own obligations before setting a shorter period.</p>
+                    <p>Each entry also records the page it came from, the browser, the person's roles and permissions at that moment, and the value before and after a change, so you can see exactly what was done and from where.</p>
+                    <p><strong>Money waits for its record.</strong> If the "about to send" entry can't be written, nothing is sent. If M-Pesa's answer can't be written, OzuPay keeps it, writes it within a minute or so, and sends nothing else until it has. Refund and payout approvals and permission changes are only saved together with their entry.</p>
+                    <p><strong>Kept for good.</strong> OzuPay never deletes audit entries, and they stay when the plugin is deleted, even with "Remove all data", so nobody can remove evidence by deleting and reinstalling the plugin. Where your database allows it, the database itself refuses any change to an entry; System Info shows whether that protection is on.</p>
+                    <p><strong>Checked every day.</strong> Each entry is linked to the one before it. Once a day, and whenever you press <strong>Check integrity</strong>, OzuPay checks that no entry was changed or removed, that every payment sent has its answer recorded, and that the trail agrees with your payout, refund and approval records. A problem shows as a red notice and is emailed to your security alert addresses.</p>
+                    <p><strong>What it can't prove.</strong> Someone with full access to your database who rewrites the trail and every related record consistently, or restores an old backup, can't be detected from inside the shop. Your M-Pesa statement in the Safaricom organisation portal is the record outside the shop's control: compare it with your Payouts and refund records from time to time.</p>
+                    <p>In <strong>Settings → Records and privacy → Staff audit trail</strong> you choose whether staff IP addresses are kept (in full, shortened, or not at all). Until you choose, no IP is stored.</p>
+                    <h4>Security settings in wp-config.php</h4>
+                    <p>Some protections can only be changed by someone with access to your server's files. They go in one <code>OZUPAY_SECURITY</code> block in <code>wp-config.php</code>:</p>
+                    <pre><code>define( 'OZUPAY_SECURITY', [
+    'alert_emails'        =&gt; [ 'owner@example.com' ],
+    'allow_audit_removal' =&gt; false,
+] );</code></pre>
+                    <table class="ozp-docs-table">
+                        <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>alert_emails</code></td><td>Where security alerts go: a failed audit check, a payment whose record couldn't be written, a change to these settings. Without it, alerts only show in the admin.</td></tr>
+                            <tr><td><code>allow_audit_removal</code></td><td><code>true</code> lets "Remove all data" delete the audit trail when the plugin is deleted. Leave it out to keep the trail.</td></tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Settings → Records and privacy</strong> shows what is set and makes the block for you to paste. A mistake in the block (a misspelt key, a value in the wrong form) stops all refunds and payouts until it's fixed, and says what's wrong, so a typo can never switch a protection off quietly. Every change is recorded in the audit trail and emailed.</p>
                 </div>
 
                 <div id="feat-reports" class="ozp-docs-feature">
