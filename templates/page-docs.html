@@ -47,6 +47,7 @@
                             <li><a href="#feat-refund-limits">Refund Limits</a></li>
                             <li><a href="#feat-risk">Risk Rules</a></li>
                             <li><a href="#feat-payouts">Payouts</a></li>
+                            <li><a href="#feat-protected">Protected changes</a></li>
                             <li><a href="#feat-settlement">Settlement Report</a></li>
                             <li><a href="#feat-accounting">Accounting Exports</a></li>
                             <li><a href="#feat-menu">The OzuPay menu</a></li>
@@ -440,6 +441,7 @@
                 <div id="feat-payouts" class="ozp-docs-feature">
                     <h3>Payouts <span class="ozp-pro-badge">Pro</span></h3>
                     <p>Pay many phones at once from your B2C account: vendor payouts, rider earnings, commissions or rewards. Find it under <strong>OzuPay → Payouts</strong>. It uses the refund and payout credentials (Initiator Name and Security Credential) under <strong>Settings → Daraja connection</strong>.</p>
+                    <p><strong>Switching it on:</strong> Payouts appear only when <code>'payouts' =&gt; true</code> and at least one alert email are in the <code>OZUPAY_SECURITY</code> block in <code>wp-config.php</code> (see <a href="#feat-audit">Security settings in wp-config.php</a>), so someone with access to your server's files has to turn them on. Without it the Payouts page is hidden and no batch is sent; nothing is deleted.</p>
                     <p><strong>Who can use it:</strong> two permissions in <strong>Team &amp; permissions</strong>, <em>Send payouts</em> and <em>Approve payouts</em>. No role has them, administrators included, until you grant them.</p>
                     <p><strong>Set it up</strong> in <strong>OzuPay → Settings → Refunds → Payouts</strong>. Everything is empty until you fill it in:</p>
                     <table class="ozp-docs-table">
@@ -448,7 +450,7 @@
                             <tr><td>Largest single payout</td><td>No line in a batch can be more than this. Needed before any batch can be created.</td></tr>
                             <tr><td>Seconds between payouts</td><td>Payouts go out one at a time with this gap. Needed before sending.</td></tr>
                             <tr><td>Approval needed for batches over</td><td>Batches over this total need a second person. Leave it empty and every batch needs approval.</td></tr>
-                            <tr><td>Most paid out in a day</td><td>Sending pauses before a payout that would go over it. Empty means no daily limit.</td></tr>
+                            <tr><td>Most sent by B2C in a day</td><td>Counts everything sent by B2C that day, payouts and B2C refunds together. Sending pauses, and a B2C refund is refused, before anything that would go over it. The day runs on UTC, so it resets at 3:00 am Nairobi time. Empty means no daily limit.</td></tr>
                         </tbody>
                     </table>
                     <p><strong>Making a batch:</strong> upload a CSV or paste the lines, one payout per line: <code>phone,amount,name,reference</code> (name and reference are optional, a header line is fine). Every line is checked: a Kenyan mobile number, whole shillings from KES 10 up to your largest single payout, no number twice, and nothing on your blocked numbers list. If any line fails, nothing is saved and you get the list of lines to fix. A batch that passes shows its total and, if you've entered your B2C tariff, the estimated Safaricom charges.</p>
@@ -475,7 +477,7 @@
 
                 <div id="feat-menu" class="ozp-docs-feature">
                     <h3>The OzuPay menu</h3>
-                    <p>In Pro, the OzuPay menu has <strong>Dashboard</strong>, <strong>Transaction Log</strong> (with an M-Pesa Transactions tab), <strong>Reconciliation</strong>, <strong>Refunds &amp; payouts</strong> (refunds and refund approvals, shown when M-Pesa refunds are on), <strong>Payouts</strong> (for staff granted Send or Approve payouts), <strong>Settings</strong>, <strong>Team &amp; permissions</strong>, <strong>Audit Trail</strong> (also a tab of Team &amp; permissions; it shows a red count when the last integrity check found problems), <strong>Integrations</strong> (webhooks), <strong>Help &amp; setup</strong> and <strong>License</strong>. Each person only sees the entries they're allowed to open.</p>
+                    <p>In Pro, the OzuPay menu has <strong>Dashboard</strong>, <strong>Transaction Log</strong> (with an M-Pesa Transactions tab), <strong>Reconciliation</strong>, <strong>Refunds &amp; payouts</strong> (refunds and refund approvals, shown when M-Pesa refunds are on), <strong>Payouts</strong> (for staff granted Send or Approve payouts), <strong>Settings</strong>, <strong>Team &amp; permissions</strong> (with a <strong>Protected changes</strong> tab and a count when a change waits for you), <strong>Audit Trail</strong> (also a tab of Team &amp; permissions; it shows a red count when the last integrity check found problems), <strong>Integrations</strong> (webhooks), <strong>Help &amp; setup</strong> and <strong>License</strong>. Each person only sees the entries they're allowed to open.</p>
                     <p>The Dashboard starts with a <strong>Needs attention</strong> list: payments not linked to an order, codes waiting to be checked, part-paid orders, refund requests waiting, refunds with no answer from Safaricom, Sandbox mode, Paybill or Till URLs that need registering again, licence problems, and features switched on but not set up. Each item links to where you fix it, and each person only sees what they can act on.</p>
                 </div>
 
@@ -511,10 +513,22 @@
                         <thead><tr><th>Key</th><th>What it does</th></tr></thead>
                         <tbody>
                             <tr><td><code>alert_emails</code></td><td>Where security alerts go: a failed audit check, a payment whose record couldn't be written, a change to these settings. Without it, alerts only show in the admin.</td></tr>
+                            <tr><td><code>payouts</code></td><td><code>true</code> switches Payouts on. Needs at least one address in <code>alert_emails</code>.</td></tr>
                             <tr><td><code>allow_audit_removal</code></td><td><code>true</code> lets "Remove all data" delete the audit trail when the plugin is deleted. Leave it out to keep the trail.</td></tr>
                         </tbody>
                     </table>
                     <p><strong>Settings → Records and privacy</strong> shows what is set and makes the block for you to paste. A mistake in the block (a misspelt key, a value in the wrong form) stops all refunds and payouts until it's fixed, and says what's wrong, so a typo can never switch a protection off quietly. Every change is recorded in the audit trail and emailed.</p>
+                </div>
+
+                <div id="feat-protected" class="ozp-docs-feature">
+                    <h3>Protected changes <span class="ozp-pro-badge">Pro</span></h3>
+                    <p>The limits that control money going out (refund limits and approval settings, the largest payout, payout approval and the daily B2C limit) and the list of people allowed to move money are <strong>protected</strong>. Each version of them is kept for good, recorded in the audit trail and emailed to your security alert addresses.</p>
+                    <p><strong>Stricter applies at once, looser needs someone else.</strong> A lower limit, a new approval rule, or taking a money permission away applies straight away. A higher limit, switching a rule off, or giving someone a money permission is sent for approval, and the old value stays until it is approved. Nobody can approve their own change.</p>
+                    <p><strong>Set it up</strong> in <strong>Settings → Refunds → Money-out policy</strong>: how many approval levels (1 to 5), who approves at each level (a role or named people who can manage OzuPay settings), how long a request waits before it expires, and how many hours an approved change waits before it applies. Nothing is chosen for you. The first setup needs one other person who can manage settings to approve it; until then a looser limit can't be saved. If you're the only administrator, add a second person first.</p>
+                    <p><strong>Approving:</strong> requests are on <strong>Team &amp; permissions → Protected changes</strong>, with a count in the menu. Each shows what changes from what to what, who asked and who has approved so far. The person who asked can withdraw it. If the setting was changed again before an approved request applies, the request comes back for a fresh decision instead of overwriting the newer value.</p>
+                    <p><strong>Money permissions given in WordPress</strong> (by a role editor or another plugin) don't work until approved: Team &amp; permissions lists them as "Waiting for approval", and <strong>Ask approval for people given money permissions</strong> sends them for approval.</p>
+                    <p><strong>No double spending.</strong> Every B2C payment (payouts, B2C refunds and test payouts) holds its amount against the daily limit before M-Pesa is asked, one at a time, so two people or jobs sending at the same moment can't pass the limit together.</p>
+                    <p>A value changed directly in the database has no effect: OzuPay reads protected limits only from its kept versions, and the daily check reports any gap or change in them.</p>
                 </div>
 
                 <div id="feat-reports" class="ozp-docs-feature">

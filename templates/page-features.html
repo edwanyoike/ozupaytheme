@@ -365,6 +365,13 @@
       detail: '<p>Every staff action that moves money or changes how money moves is recorded: refund requests, approvals and rejections, refunds sent without approval, payments linked to orders (including short payments accepted), M-Pesa codes confirmed or rejected, prompts sent, payment links and QR codes, settings changes and permission changes. Credentials are never recorded, only that they changed.</p><p>Find it under <strong>OzuPay → Audit Trail</strong>, with a red count in the menu if a check finds a problem. Filter by staff member, action, order and date, export to CSV or print to PDF, and see each order\'s own history on the order screen. Each entry is linked to the one before it, so <strong>Check integrity</strong> shows if an entry was edited or deleted outside OzuPay.</p><p>Every payout and refund is recorded just before M-Pesa is asked to send it, and again with the answer. If the record can\'t be written, the money isn\'t sent. Sign-ins of people who can move money, staff account changes and plugin updates are recorded too, with the page, browser, roles and before-and-after of each change.</p><p>Entries are never deleted, not even when the plugin is deleted, and where the database allows it the database itself refuses changes. A daily check confirms nothing was changed or removed and that the trail agrees with your payout, refund and approval records, and emails you if it doesn\'t.</p><p>You choose whether staff IP addresses are kept (in full, shortened, or not at all). Until you choose, no IP is stored.</p>',
     },
     {
+      id: 'protected-changes',
+      icon: icons.audit,
+      name: 'Protected changes',
+      summary: 'Raising a money limit or giving someone a money permission needs another person to approve it.',
+      detail: '<p>The limits that control money going out and the list of people allowed to move money are kept in versions that are never edited or deleted. Making a limit stricter applies at once; making it looser, or giving someone a money permission, waits for someone else to approve it, across up to five levels you choose, with an optional wait before it applies.</p><p>Every B2C payment holds its amount against your daily limit before M-Pesa is asked, so two people or jobs sending at the same moment can\'t pass it together. Payouts are switched on only from wp-config.php, by someone with access to your server.</p>',
+    },
+    {
       id: 'dev-licences',
       icon: icons.devkey,
       name: 'Development licences',
