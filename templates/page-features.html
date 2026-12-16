@@ -271,7 +271,7 @@
       icon: icons.refund,
       name: 'Bulk payouts',
       summary: 'Pay vendors, riders or commissions to many phones at once, with a second person approving.',
-      detail: '<p>Upload a CSV of phones and amounts and every line is checked before anything is saved: the number, the amount, duplicates and your blocked numbers. A second person approves each batch, and nobody can approve their own.</p><p>Payouts go out one at a time with the gap you choose. Pause, resume or stop a batch and set a daily limit. A payout with no answer is never sent twice: you check the M-Pesa portal and mark it. Export the results with receipts. Nobody can send payouts until you grant the permission.</p>',
+      detail: '<p>Payouts go only to approved recipients: one person proposes a number with a reason, others approve it, and it can be paid after a cooling-off you choose. Numbers are masked, and every full look is recorded. Upload a CSV of recipients and amounts and every line is checked before anything is saved. Every batch is approved by people other than its maker, with more levels for larger amounts, counting the same person\'s recent batches so splitting a payout doesn\'t lower the approval.</p><p>Before each payout the batch is checked against what was approved: an edited batch stops, and a payout to a suspended recipient isn\'t sent. If M-Pesa returns a different name for a recipient, they are suspended and you\'re told.</p><p>Payouts go out one at a time with the gap you choose. Pause, resume or stop a batch and set a daily limit. A payout with no answer is never sent twice: you check the M-Pesa portal and mark it. Export the results with receipts. Nobody can send payouts until you grant the permission.</p>',
     },
     {
       id: 'risk-rules',
